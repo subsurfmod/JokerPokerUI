@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joker Poker UI"
+  short_description: "Design tactile pixel interfaces and card motion"
+  default_prompt: "Use $joker-poker-ui to design a tactile game interface with clear visual hierarchy and purposeful motion."

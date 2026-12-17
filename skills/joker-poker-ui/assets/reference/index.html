@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Joker Poker UI: an interactive reference for an open Agent Skill for game UI and motion.">
+<title>Joker Poker UI · Signal Table</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<main class="table">
+<header class="brand">
+  <p class="eyebrow">JOKER POKER UI / INTERACTION STUDY 01</p>
+  <h1>SIGNAL TABLE</h1>
+  <p>Select one or more signal cards. Transmit to see how each contribution lands.</p>
+</header>
+<aside class="frame hud" aria-label="Transmission readout">
+  <div class="well">
+    <div class="measure"><span>Target charge</span><strong>180</strong></div>
+    <div class="measure"><span>Last transmission</span><output id="last">0</output></div>
+  </div>
+  <div class="well"><h2>Signal strength</h2>
+    <div class="operands"><div class="blue"><small>Charge</small><output id="charge">0</output></div><span aria-label="times">×</span><div class="red"><small>Gain</small><output id="gain">1</output></div></div>
+  </div>
+  <div class="well measure"><span>Selected</span><output id="selection">0 / 4</output></div>
+  <div class="well measure"><span>Round</span><output id="round">01</output></div>
+</aside>
+<section class="stage" aria-labelledby="hand-heading">
+  <h2 id="hand-heading" class="eyebrow">01 / SIGNAL HAND</h2>
+  <div class="hand" id="hand"></div>
+  <p class="receipt" id="receipt" role="status">No signals selected.</p>
+</section>
+<footer class="frame controls">
+  <nav aria-label="Table actions">
+    <button type="button" class="chunk blue" id="send" aria-describedby="receipt" disabled>TRANSMIT</button>
+    <span class="secondary-actions"><button type="button" class="chunk amber" id="settings">OPTIONS</button><button type="button" class="chunk red" id="reset">RESET</button></span>
+    <button type="button" class="chunk green" id="reference">REFERENCE</button>
+  </nav>
+</footer>
+<small class="credit">Original study · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></small>
+</main>
+<dialog id="options" class="frame" aria-labelledby="options-title"><h2 id="options-title">Table options</h2>
+  <label><input type="checkbox" id="reduce"> Reduce motion</label>
+  <p>Stop field drift, card sway and sequenced impacts. System reduced motion also applies.</p>
+  <form method="dialog"><button type="submit" class="chunk amber">BACK</button></form>
+</dialog>
+<dialog id="guide" class="frame" aria-labelledby="guide-title"><h2 id="guide-title">Reference notes</h2>
+  <p>Hover or focus a card, click or press Space to select it, then transmit. On the hand, arrow keys travel between cards.</p>
+  <p>Watch the selected lift, dark wells, button depth and local-first result. Symbols and labels preserve meaning without hue. This demo uses fixture data, not a poker engine.</p>
+  <form method="dialog"><button type="submit" class="chunk amber">BACK</button></form>
+</dialog>
+<noscript>This interactive reference needs JavaScript. Its design and motion references can be read without it.</noscript>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

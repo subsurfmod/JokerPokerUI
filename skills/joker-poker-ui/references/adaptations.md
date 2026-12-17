@@ -1,0 +1,15 @@
+# Medium recipes
+
+## Game UI: Godot, Unity or another retained engine
+
+Scale from a 20 × 11.5 room into a safe viewport, keeping text resolvable and the viewport's native focus system enabled. Design a controller focus path separately from decorative draw order. In Godot use Containers and Control focus with a separate child for cosmetic transforms; in Unity use layout groups and selectable navigation with a separate RectTransform for art. Update animated pose in unscaled UI time, game effects from the game clock. Render blur/postprocessing only behind UI text. Put rules and authoritative state outside the skin. Use the reference's frame-by-frame primitives for parity, not CSS timing in disguise.
+
+Example: inventory selection lifts an item by one fifth of its height, focus remains on its grid cell, and an anchored status callout identifies which item contributed the newly displayed stat. If a player opens Settings in the middle of a reward animation, stop consuming gameplay cues until it closes, but let the Settings UI remain responsive. Test at 1080p and your smallest supported safe area with a controller.
+
+## Web: campaign page, portfolio, or product surface
+
+Keep normal document flow and native buttons. A chunky solid CTA may sink 2–4 CSS pixels on press; do not alter its target size. Use the stepped geometry for feature cards and a restrained ambient layer behind one hero. Let the HUD become a stats strip or compact stacked tiles; never require dragging, hover or gamepad input to learn the product. At narrow widths use reflow rather than scaling text to its desktop proportion. Detect reduced motion even if the user has never opened site settings. The reference HTML is unbundled; no fetches, analytics, framework or external font calls.
+
+## Graphics: poster, stream slate, thumbnail or design tool
+
+Set a sharp display headline, one high-emphasis badge, and a readable detail column. Nest the badge inside a stepped rim and pitch a few cards around a shared horizon; a static selected card may rise by 20%. Convey motion with overlap, one bright impact shape, and a cool dark field, not blurred text. Set UI counters as a typographic scale reference but avoid dense ornament when the asset will be viewed small. Honor m6x11plus credit, and supply vector master plus intended pixel-size export with nearest sampling for hard-edged raster layers. Test grayscale and view the exported graphic at its actual on-screen size.
