@@ -1,77 +1,63 @@
-# Center first, signature rail
+# The signature rail: a continuous plane and a persistent HUD
 
-The sidebar treatment is the fixed visual signature on every desktop interactive screen this skill presents as compliant. **Only placement, contents and theme change.** A floating HUD, disconnected card stack or footer rail is not the signature sidebar. Start from the pictured Balatro-style spine, not a
-floating analytics card or a generic website nav. Keep the center for the
-thing the person opened the screen to do, see or decide.
+The rail is **horizontally inset and vertically flush**, not a floating panel.
+In the supplied play/shop screenshots, the left edge is around 4% of the
+frame and the rail occupies roughly 22% of the width. Its slab crosses
+the very first and last scanlines. Right placement is equally valid:
+mirror the horizontal gutter. The stage occupies the remaining width.
 
-## Rebuild the rail, not its game data
+## Two layers of layout, not a stack of header cards
 
-In the 1920×1080 player references the outer rail was approximately x=68–502
-and x=84–520: about 434–436 px wide (22.6–22.7% of the frame), with a hard outer
-keyline and uninterrupted top-to-bottom slab. These are approximations from
-the supplied screenshots, not a viewport requirement. Use a quarter-ish of
-the desktop width as an initial comparison; bound it based on real content.
-The adaptation lab uses a 216–370 px desktop clamp.
+| Slot | Play state | Shop state | Invariant |
+| --- | --- | --- | --- |
+| Continuous side slab | A largely quiet upper region; vertical divider | Same slab; divider tint can reflect the scene | No gap at y=0 or at the bottom edge; no outer top/bottom corners |
+| Independent context | Empty when there is nothing useful to display | Shop marquee and short description | It stays inside the reserved space; never pushes the HUD |
+| HUD | Score strip, large calculation well, action/counter block | Same rows at the same screen locations | Same component and data bindings; same anchor, geometry, color meanings |
 
-| Keep visually | Change by project |
-|---|---|
-| A single continuous, opaque dark spine; firm vertical edge rules; compact inset gutters | Left or right of the available stage, depending on context and reading order |
-| A short cap; a deep hero bay with emblem and a single dominant status/value; a thin label/value bar; one recessed activity/readout well | Exact labels, art, data, and which bay is most important; compress unused groups rather than showing placeholder chrome |
-| Bottom split: narrow vertical stack of block controls; beside it, 2-up counters, one wide value, then 2-up counters | Commands, icons, information density and ordering; fold secondary tools rather than adding unrelated controls |
-| Stepped/beveled inside corners, small 6–10 px-equivalent gaps at reference scale, hard downward relief that physically extends outside raised faces; well depth comes from smaller nested planes, not inset shadows | Theme pigments, type family, art, localization and medium. Keep the lightness steps and role hierarchy, not mandatory green felt or pixel text |
+The screenshot measurements are approximate, not arbitrary spacers: the
+HUD begins around 37% down the reference frame, and its lower controls end
+near 95%, leaving a small **internal** floor for shadows and focus. The
+slab itself still reaches 100%. Different viewports can compact the layout,
+but a screen/state switch at the same size must not move these anchors.
+Use the earlier challenge state as a third check: it may introduce a new
+header/context, but it is still not a reason to rebuild the run HUD.
 
-A busy turn can shift emphasis inside the existing rail without moving the
-whole layout. Attach a clock to the player or active side, not to an arbitrary
-corner. Use optional supporting rails only when there is a separable task
-(history, trades, navigation). In a static composition the same spine can
-become an editorial strip, not a stack of fake buttons.
+### Implementation
 
-## Decide the first read
+- Make the rail a child of the full-height scene, not of the stage content,
+  a page banner, or a centered card wrapper. For a web game, the root scene
+  starts at y=0 and uses at least `100svh`; the rail stretches across that
+  grid row. Use lateral layout gutters, not all-sides container padding.
+  If the page scrolls, the slab stays continuous through the scene; for
+  supported game viewports keep the main controls in reach.
+- With a fixed-size scene, a `minmax(0, 1fr) auto` rail resolves to a
+  reserved flexible context slot and an intrinsic HUD at the lower edge.
+  If safe viewport size changes, recompute both together. Wrap or scroll
+  oversized *context content* or compact it; never let its minimum size
+  push the run cluster or clip glyphs. Pad from device safe areas inside
+  the rail. Check the edges of the actual scene, not of a framed mockup.
+- Keep the HUD mounted while the stage changes. No second DOM/HUD copy,
+  transient remount, new timer, or front-to-back reordering. Set fixed
+  numeric slots or measure long labels up front so a data update doesn't
+  change row geometry. Focus returns to its opener after dismissing a
+  dialog. A true layout breakpoint may reflow the cluster without changing
+  game state.
+- The balancing convention is strong wells on a quiet slab: a slim status
+  strip, a deep activity well with substantial value faces, then tall
+  action blocks alongside a compact group of counters. Use the size and
+  value hierarchy, not the poker-specific labels or invented counters.
+- For a phone, prefer a useful landscape composition. Keep the stage
+  first in portrait and retain any essential live status there. Do not
+  turn the portrait fallback into a blocker for play.
 
-1. Write the first-screen job in one sentence. At thumbnail size the biggest
-   useful silhouette should answer it: the playable board, the featured game,
-   the acquisition decision, or the poster's main subject. Align the heading,
-   stage and primary action to the same central axis. Center within the stage
-   that remains after reserving side UI, not blindly on page x=50%.
-2. Put state needed for the **next** decision in the signature rail. Group by
-   proximity to the relevant player or item. Push past events and social tools
-   to a quieter side or a disclosure. Color and animation in the rail should
-   not outperform the primary stage; keep background texture behind safe tones.
-3. Put palette role 1 on the stage field, role 2 on the rail and surface family, role 3 on real selections, and role 4 on one immediate signal or primary action. Place the natural main action in or adjacent to the central task, not also
-   in the rail. Preserve stable edges if the rail changes side, text expands,
-   numbers tick, or the nearest inspector opens. Track status with real data.
-4. Reflow at a content breakpoint: show the stage first, retain a short
-   textual live-context line, then put the same rail after it or in an
-   accessible disclosure. Never make a 22% desktop rail into 22% of a phone
-   viewport. Do not crop the board, trap a second scroll area or cover it with
-   a floating toolbar. Retain rectangular, readable focus and caption states.
+## Verification contract
 
-## Compare three working examples
-
-- **Chess:** center the board and position; place clocks near their context,
-  primary replay at the board and quieter move history in a right rail. For a
-  live match, keep active timer visible; do not reuse replay sample times.
-- **Property board:** center the perimeter board and turn action; use a left
-  rail for the current player, balance, parcels and an actionable ledger.
-- **Game studio website:** center the flagship art and its primary call to
-  action; use the right spine for current build, channels and the project
-  catalogue. Body copy can use a normal UI font and document scrolling.
-
-- **Card HUD:** keep the selected hand and commit control centered, and put target, latest result, calculation, options and counters in the [full-height Signal Table sidebar](../assets/reference/index.html).
-
-See the [interactive Layout Lab](../assets/layout-lab/index.html) for those
-three implementations. Their roles were informed by the supplied references
-and [Chess.com](https://www.chess.com/play/online) and [Richup.io](https://richup.io/),
-but no screenshots, piece designs, brands or in-game assets are bundled.
-
-## Acceptance before calling it polished
-
-Compare a wide and narrow screenshot with populated, empty/disabled, active
-and keyboard-focused states. At each size check: dominant center object, one
-clear next action, intact rail silhouette, aligned insets, contrast without
-hue, no clipped labels or horizontal document overflow. Squint or downsample:
-if your eye goes to a panel border, decorative counter, logo or toolbar before
-the primary object, lower its contrast or size. Exercise an interaction and
-verify only the relevant well and stage state change. Use original artwork and
-test reduced motion. For a port, state any deliberate visual deviations rather
-than claiming screenshot identity.
+At the same viewport, compare **context absent**, **context present** and
+one live state update. In both desktop and landscape, require rail top and
+bottom to match the scene within one rendered pixel; require a real positive
+horizontal outer gutter. Compare the HUD's bounding box, row bounds, and
+element identity. At fixed viewport these must not change across context
+swaps. Inspect both raw captures: the upper slot may change, the lower run
+HUD must not. Test large text, keyboard focus, shadow clearance, and the
+portrait reflow independently. Do not infer continuity from two similar
+static mockups.

@@ -21,6 +21,10 @@ evidence, not as reusable shipped pixels.
    zoom/text scale, fonts loaded, data fixture and state, palette ID,
    normal/reduced motion. Note what the renderer or capture cannot observe.
 
+## Rail regression gate
+
+In the same live session, open and close the context slot without resetting the run. Capture both states and measure scene/rail y extents, positive horizontal gutter, HUD element identity, and every row rectangle. Desktop and phone landscape require a flush top and bottom and no HUD displacement at fixed viewport. Check for regressions from a new global masthead/footer, outer margin, endcaps, dynamic strings, and the larger-text portrait fallback. Use [the live rail check](../assets/minefield/verify-rail.html) as a repeatable baseline, then inspect the rendered pixels.
+
 ## Geometry contract
 
 - One named stepped profile for a visual family. Define **one corner** and
@@ -44,12 +48,40 @@ evidence, not as reusable shipped pixels.
 
 | Evidence | Minimum exercise | Inspect |
 | --- | --- | --- |
-| Screens | Desktop, short desktop or 1280×720, narrow phone, and relevant touch/controller layout | First read, center axis, rail grouping, title/caption baselines, board ratio, edges, gap rhythm, viewport safe areas, true empty space, no surprise scrolling or overlap |
+| Screens | Desktop, short desktop or 1280×720, phone landscape and narrow portrait, including relevant touch/controller layout | First read, center axis, rail grouping, title/caption baselines, board ratio, free-standing rail gutters, thicker consistent edge hierarchy, gap rhythm, viewport safe areas, true empty space, no surprise scrolling or overlap |
 | Components | Rest, pointer hover, keyboard focus, press/release, selected, disabled; loading, empty, error, success where applicable | Stable hitbox and reserved focus space, sharp icon silhouette, correct stacking, consistent text/icon centering, disabled reason, current status not hue alone |
-| Type and color | Normal plus 125–130%/larger text; long real copy and localized extremes; three palette directions; grayscale | Loaded face not fallback, pixel sampling when intended, no orphaned glyph or split clock, actual stage, rail, selection, primary action and foreground/background pairs; role 4 must not leak into counters; proportional accent footprint, optical alignment |
+| Type and color | Normal plus 125–130%/larger text; long real copy and localized extremes; three palette directions; grayscale | Loaded pixel display face and Noto Sans secondary face, not an unintended fallback, pixel sampling when intended, no orphaned glyph or split clock, actual stage, rail, selection, primary action and foreground/background pairs; role 4 must not leak into counters; proportional accent footprint, optical alignment |
 | Inputs | Keyboard traversal and return, touch sizes, controller direction if supported, double activation, open/dismiss and focus return | Native control semantics; no hover-only knowledge, focus traps or hidden scroll; clear one next action; no authority from visuals |
 | Motion | Same fixture and interaction, normal and reduced; before, first changed, midpoint(s), last moving, settled; also interrupt/reverse | No geometry/stacking jump at boundary, no repeated entrance, brightness/opacity dip, lingering old content, shadow pop, or repaint order swap. State remains legible without movement. |
 | Artwork | Actual screen crops plus native export | Correct asset, uncut focal artwork, crisp scaling, no fake placeholders, no unexpected chrome or alpha fringe |
+
+## Weight and glyphs: release blockers
+
+Run real UI, not just the resting main screen. Open every affected modal and
+tooltip; inspect the fully settled shell, rim, body, and dedicated action lane.
+Check all related buttons, gauges, size tiers, badge/text, hover and press
+states in context. Compare each family's face, exterior depth, inset planes
+and glyphs against the approved reference at comparable scale. A correct
+shadow offset is not proof that the shell, inset plane and label read as a unit.
+
+- At normal, enlarged text (at least 130%) and the smallest supported viewport,
+  check ink clearance on **all four sides** of each label. Include descenders,
+  diacritics, large live values and units, wrap boundaries, longest actual
+  labels and font-load/fallback. Text box dimensions are not proof of visible
+  ink. Inspect native pixels and integer zoom; supplement with text-run bounds,
+  overflow checks and next/previous focus tests where available.
+- Capture dialog open, shortest and longest content, keyboard-focus, one
+  pressed frame, and the compact viewport with the footer reachable. Scroll
+  only the body when space is constrained. Verify Esc/Back restores focus and
+  the underlying task keeps its intended state. Inspect the HUD near zero,
+  mid-progress, at maximum and each terminal state.
+- Before deployment verify the exact candidate build and regenerated evidence.
+  A clipped glyph, concealed focus, fake shadow, missing state, or unresolved
+  deviation from the specified reference blocks “ship.” If you cannot gather
+  evidence, say what wasn't tested and keep the candidate in preview.
+- Check both phone orientations with real safe areas where supported. Rotate
+  during play and with an open dialog; the game, clock and focus must survive.
+  Prefer landscape by layout, not by blocking portrait.
 
 ## Keep evidence pixel-faithful
 

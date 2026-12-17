@@ -4,7 +4,13 @@
 
 [Install the skill](#install) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [See five examples](#example-gallery) · [Run the demos](#run-the-demos) · [Tagged releases](https://github.com/subsurfmod/JokerPokerUI/releases)
 
+## Reference implementation: Minefield
+
+[Open the Minefield reference source](skills/joker-poker-ui/assets/minefield/index.html). Run the demos locally and choose **Field briefing**. The context above the HUD changes while the same HUD stays mounted and anchored. The rail starts at the scene’s top, ends at the bottom, and keeps its sideways gutter. The [browser regression check](skills/joker-poker-ui/assets/minefield/verify-rail.html) compares geometry and state across five viewports. Start here for rail fidelity.
+
 ## Example gallery
+
+These earlier studies show how the palette, art and interactions transfer to different products. They predate the exact full-height, persistent-HUD contract; use Minefield above, not the older gallery, as the rail template.
 
 ### 01 · Market Circuit · Property board
 

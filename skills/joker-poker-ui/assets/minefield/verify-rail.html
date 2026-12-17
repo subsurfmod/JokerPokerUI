@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minefield rail checks</title></head>
+<body><h1>Minefield rail checks</h1><pre id="result" role="status">Running…</pre>
+<script type="module">
+const result=document.querySelector('#result');
+const cases=[['desktop',1920,1080],['short desktop',1280,720],['phone landscape',844,390],['phone portrait',390,844],['compact enlarged text',320,580,true]];
+const near=(a,b)=>Math.abs(a-b)<=1;
+const next=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+function assert(ok,description){if(!ok)throw Error(description);}
+function rect(d,q){const e=d.querySelector(q);if(!e)throw Error('Missing '+q);return e.getBoundingClientRect();}
+function footprint(d){return ['[data-run-hud]','[data-hud-row]:nth-child(1)','[data-hud-row]:nth-child(2)','[data-hud-row]:nth-child(3)'].map(q=>{const {x,y,width,height}=rect(d,q);return [x,y,width,height];}).flat();}
+function assertInk(d, selector) {
+ for(const host of d.querySelectorAll(selector)){
+  const bounds=host.getBoundingClientRect();
+  const textNodes = d.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+  for(let node=textNodes.nextNode();node;node=textNodes.nextNode()){
+   if(!node.data.trim())continue;
+   const r=d.createRange();r.selectNodeContents(node);
+   for(const b of r.getClientRects())assert(
+     b.width===0 || b.left>=bounds.left-1&&b.right<=bounds.right+1&&b.top>=bounds.top-2&&b.bottom<=bounds.bottom+2,
+     'text bounds escaped '+host.textContent.trim());
+  }
+ }
+}
+const report=[];
+for(const [name,width,height,large] of cases){
+ const f=document.createElement('iframe');
+ f.title=name;f.width=width;f.height=height;f.style.cssText='position:absolute;left:-9999px;border:0';
+ try{
+  const ready=new Promise(resolve=>f.addEventListener('load',resolve,{once:true}));f.src='./index.html';document.body.append(f);await ready;
+  const d=f.contentDocument,q=s=>d.querySelector(s);
+  if(large)d.documentElement.style.fontSize='130%';
+  await d.fonts.ready;await next();
+  assert(d.documentElement.scrollWidth===d.documentElement.clientWidth,'horizontal scrollbar');
+  const scene=rect(d,'[data-scene]'), rail=rect(d,'[data-run-rail]'), stage=rect(d,'#stage'), hud=q('[data-run-hud]');
+  const sideBySide=width>height;
+  if(sideBySide){
+   assert(near(rail.top,scene.top)&&near(rail.bottom,scene.bottom),'rail end gap');
+   assert(near(rail.top,0)&&near(rail.bottom,height),'rail did not cover visible viewport');
+   assert(rail.left-scene.left>8&&stage.left-rail.right>5,'missing horizontal gutter');
+  }else{
+   assert(rail.top>=stage.bottom-1,'portrait did not put the field first');
+   assert(rect(d,'.mobile-clock').width>0,'portrait clock absent');
+  }
+  assert(q('#board').querySelectorAll('[role=gridcell]').length===81,'board grid incomplete');
+  assertInk(d,'.run-summary strong,.clock-well,.progress-numbers,.run-hud .stat,.run-hud .action');
+  const before=footprint(d), prime=q('#board [role=gridcell]');
+  prime.click();await next();
+  assert(+q('#clear-count').textContent>0,'first reveal did not update live HUD');
+  const cleared=q('#clear-count').textContent;
+  const toggle=q('#briefing-toggle');toggle.click();await next();
+  assert(!q('#field-briefing').hidden&&toggle.getAttribute('aria-expanded')==='true','context failed to open');
+  assert(q('[data-run-hud]')===hud&&q('#board [role=gridcell]')===prime,'HUD or board remounted');
+  assert(q('#clear-count').textContent===cleared,'context changed the run');
+  if(sideBySide)assert(before.every((v,i)=>near(v,footprint(d)[i])),'HUD slot moved');
+  toggle.click();await next();
+  assert(q('#field-briefing').hidden,'context failed to close');
+  assertInk(d,'.run-summary strong,.clock-well,.progress-numbers,.run-hud .stat,.run-hud .action');
+  report.push('PASS '+name+' '+width+'×'+height+' (rail '+Math.round(rail.top)+'–'+Math.round(rail.bottom)+')');
+ }catch(error){report.push('FAIL '+name+': '+error.message);}
+ finally{f.remove();}
+ result.textContent=report.join('\n');
+}
+result.dataset.outcome=report.every(x=>x.startsWith('PASS'))?'pass':'fail';
+</script></body></html>

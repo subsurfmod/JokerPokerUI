@@ -1,51 +1,75 @@
 ---
 name: joker-poker-ui
-description: Design center-first interfaces with a signature edge-anchored sidebar, inset status wells, custom SVG art, weighted palettes and tactile motion. Use for game boards, HUDs, menus, inventories, game-dev sites or graphic design when this visual language fits. Cards are optional; the central task and sidebar hierarchy are not.
-license: MIT for skill and reference implementation; see assets/fonts/NOTICE.md for typeface terms.
+description: Build center-first game interfaces with a full-height side rail, persistent HUD, weighted color roles, tactile stepped controls, and original SVG art. Also use for board games, game-dev sites, and graphics when this visual language fits.
+license: MIT for skill and examples; see assets/fonts/NOTICE.md for typeface terms.
 metadata:
   author: subsurfmod
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Joker Poker UI
 
-Build around the thing the user is here for: a board, scene, decision, product, hero image or headline. Put it first in the center. Frame it with the signature rail, not a second spotlight. Controls have thickness, numbers react where they change, and the background never competes with the work. Preserve the intended game's identity. This is a visual and interaction toolkit, not a poker rules engine or a license to reuse another game's expression.
+Build the screen around the object the player came to use. The rail keeps
+decision-relevant state at a fixed address while the stage changes.
 
-## Non-negotiable visual contract
+## The layout contract
 
-- **Every desktop interactive example has the signature sidebar.** From
-  stage top to bottom, use one continuous side spine, a cap, hero/status
-  bay, slim summary, activity well, and lower split of short actions next
-  to grouped counters. It can move left or right but cannot turn into a
-  floating HUD, generic tile column, or detached bottom bar. Reflow it
-  below the primary task at phone widths.
-- **Use actual palette roles, not a cosmetic picker.** In source order,
-  41% is the field role, 26% the sidebar and structure, 18% selected
-  or important local state, and 15% one primary action or immediate
-  signal. These are swatch weights, not viewport quotas. Use contrast-safe variants with the same role/hue;
-  do not reuse the fourth color in ordinary counters or rails.
-- **Raised geometry casts its shadow under the object.** Draw the matching
-  stepped silhouette on a separate layer behind the face, below it in Y,
-  with visible pixels outside the face’s lower boundary. Do not use a
-  bottom border, inset shadow, or clipped face as a substitute. Keep
-  recessed wells recessed through nesting and tonal contrast only.
+1. **Inset sideways, flush vertically.** On desktop and playable phone
+   landscape, the side rail begins at the scene's top edge and runs all the way
+   to its bottom edge. Keep a horizontal gutter between it and the screen
+   edge. These are independent axes. No top or bottom margin, outer rounded
+   endcaps, global header/footer consuming the vertical span, or freestanding
+   card. The rail is a continuous scene surface; round and step the components
+   *inside* it. A safe area pads contents, not the slab.
+2. **Persistent HUD below, replaceable context above.** Use one HUD instance
+   with a stable lower anchor. At a fixed size, switching screens leaves the
+   HUD's frame, row boundaries, typography, and semantic color assignments
+   unchanged; data can update. The independent slot above it can be empty,
+   show the current challenge, or render a shop sign. It never adds a row,
+   squeezes the HUD, or becomes a permanent title/hero. See the
+   [rail anatomy and state comparison](references/center-first.md).
+3. **Keep play in the center.** Measure the main board in the remaining stage,
+   not against the window's midpoint. Use the source HUD's rhythm: a thin
+   readout, a deep well with substantial values near its base, then a compact
+   lower split of tall actions and grouped counters. Map those slots to real
+   data and actions. Do not manufacture two numbers merely to imitate an
+   operator or add decorative dashboard cards to fill space.
+4. **Prefer landscape for a game on a phone.** Keep the board and full-height
+   rail together where play and touch targets fit. In tight portrait, put the
+   board first, retain essential live context beside it and put the rail below.
+   Never block portrait, force rotation, or reset the run, timer, or focus.
 
-## Choose the mode
+## Material, type and motion
 
-- **Fidelity** (explicit “same feel”, recreation, or exact port): use the measured world units, stepped corners, typography, and draw order in the [design system](references/design-system.md) and timing in [motion](references/motion.md). Source colors are historical unless the exact palette was requested; otherwise apply the chosen [four palette roles](references/palette-system.md). Start with the [interactive reference](assets/reference/index.html). Keep original artwork, names, icons and copy.
-- **Game adaptation**: keep the same hierarchy and feedback grammar, but remap colors to the game's signals. Use the [game, web and graphic recipes](references/adaptations.md).
-- **Website or graphic adaptation**: keep rhythm, pixel geometry and semantic emphasis; use the recipes rather than forcing a game canvas, controller metaphor or permanent animated backdrop into the medium.
+- Build the surface in separate passes: projection, solid emboss, face,
+  contents, then focus. Cast the shadow visibly outside the lower face; an
+  inset shadow, bottom border or blur is not a substitute. The face and label
+  descend together during a press, while focus and the hitbox stay put.
+  Use a common, rounded stepped contour and a heavier case rim than child trim.
+  Compare the [render recipe](references/render-recipe.md) and
+  [source-derived motion](references/motion.md).
+- Assign the four ordered [palette roles](references/palette-system.md):
+  field, structure, meaningful local state, rare action/signal. The Color
+  Hunt swatch sizes are priorities, not screen-area quotas. Keep semantic
+  role colors stable across screens; use text or shape as well as hue.
+- Use the credited pixel face for display labels and key numerals. Use
+  Noto Sans for prose, units and supporting metadata. Let labels wrap or
+  reflow with adequate room for actual glyphs; mask the decorative layers,
+  not the text or keyboard focus. Generate and mount original [SVG artwork
+  and icons](references/svg-art.md). Never ship reference art or Lua source.
+- Keep authority separate from animation. Show state changes at their
+  source. Don't move the input rectangle or tie game time to animations.
+  In reduced motion keep clear static state feedback and skip travel, shake,
+  flare and ambience. For other media, follow [the adaptation recipes](references/adaptations.md).
 
-## Build in this order
+## Prove the layout before calling it done
 
-1. **Choose the center and build the signature rail.** Follow [Center first, signature rail](references/center-first.md). Reserve the central stage for the primary object and next action. Preserve the rail’s continuous dark slab, stepped inset wells, compact seams and bottom split. Left/right placement, content, palette and density may adapt. At narrow widths keep the stage first and reflow the rail. Compare the [chess, property board and studio examples](assets/layout-lab/index.html) before borrowing a card layout.
-2. **Choose the palette and one corner system.** [Palette weights](references/palette-system.md) put Color Hunt’s four bands in order: dominant field, structural color, selection, sparse signal. Compare distinct palettes on the same screen; do not default to green. Preserve exact swatches separately from contrast-tested UI tokens. Use one mirrored stepped profile for bevels, faces and depth, including all interactive states.
-3. **Create and wire the visual assets.** Read the [SVG art workflow](references/svg-art.md). Design a coherent icon family for key actions and statuses and at least one larger piece of artwork for the screen’s focal point. Generate project-native SVG files and mount them in the real screen, controls and card art. A text-only layout, emoji substitutes, a detached icon sheet or written prompts alone do not satisfy a design-and-build request. Do not make an icon for every label: choose the controls and categories that gain from recognition.
-4. Implement target state separately from the rendered pose. Add resting, focused/hovered, pressed, selected and disabled states. A reveal cannot grant input authority or delay updates to the model. Give each state a text, shape or position cue in addition to color.
-5. Add local motion first: a press sinks into its own shadow; a selected piece rises; a state change marks its source and pulses the number that changed. Only then add ambient motion. Leave layout, hit regions and focus stable while the art moves.
-6. Build and check in the target medium. Use the bundled [geometry tokens](assets/tokens.json) and [motion primitives](assets/reference/motion.mjs) rather than eyeballing constants. Copy only the assets you need and preserve the [font notice](assets/fonts/NOTICE.md) when including the font. See the [source register](references/evidence.md) to distinguish observed behavior from adaptations.
-7. **Run the [visual verification gates](references/visual-verification.md) on rendered captures.** Verify first read, shared edges, the continuous rail, rendered palette assignments, exterior shadow pixels, and no clipping at full and compact sizes. Capture one resting frame and one interrupted transition. Test pointer and keyboard, focus return on dismiss, held-button behavior, disabled state, repeat input, text expansion and reduced motion. For static art, export sharp at integer multiples and check its small preview. Report which values matched, what changed for the medium, and what could not be compared.
-
-## Do not flatten the system
-
-Avoid pill controls, generic blur shadows, global bouncing, continuous flashy score counters, and arbitrary rainbow category colors. Do not hard-code a title, card art, game text or rules from the source. Lower-priority ambience may stop completely. Reduced-motion mode preserves selection, score and focus, and uses instant or quiet static acknowledgment instead of shake, drift, fan animation or stagger.
+First compare the same live scene in two states: context absent and context
+present. In a supported side-by-side layout, verify the rail's sides are
+inset and its top/bottom meet the scene edges. Measure the HUD and each row
+in both frames; reject any movement or replacement. Then run the
+[visual release gate](references/visual-verification.md): real screenshots
+of desktop, short desktop, phone landscape and portrait, enlarged text,
+keyboard focus, pressed states, and long labels. Follow shared changes into
+every affected consumer and updated screenshot. If required visual evidence
+is missing, keep the candidate in review.

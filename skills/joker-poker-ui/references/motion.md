@@ -19,9 +19,11 @@ Keep an authoritative target and a visible pose. For frame real time Δ and a ga
 
 ## Press continuity
 
-The raised shadow is a stationary sibling behind the painted face, not an inset
-stroke. Move the face and its label toward that shadow on press, then restore
-them together. Do not translate the wrapper, change the corner mask, or leave
+For fidelity, reproduce the source’s separate poses: the face translates
+along the projection, the projection separation collapses, and labels inherit
+the face offset. Use the [renderer recipe](render-recipe.md) and pose helper.
+A stationary cast-shadow sibling is the simple CSS adaptation, not the exact
+source draw sequence. Neither approach uses an inset stroke. Do not translate the wrapper, change the corner mask, or leave
 a static label behind when the face descends. With reduced motion, retain an
 immediate visible state change without spatial translation.
 

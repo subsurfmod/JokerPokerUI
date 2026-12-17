@@ -24,3 +24,25 @@ line ranges are audit locators, not runtime dependencies.
 The source scan separated interface recipes from systems and content. The
 register is a practical callsite index for reviewing the design-critical paths,
 not a claim of a manual semantic review of every gameplay line.
+
+## Surface-weight follow-up
+
+| Rechecked callsites | Reusable finding |
+| --- | --- |
+| Options and overlay builders, UI definitions 2208–2263 and 6308–6350 | Related options share a minimum width and one button builder. Separate screen scrim, outer embossed frame, inset body and dedicated Back row give the modal its volume. |
+| Card popup and badge, UI definitions 1072–1154; card UI data, common events from 2397 | The popup is composed as separate frame, tinted face, name, description and conditional badges. Emboss thickness differs across these layers. Localized values belong to description runs, not pre-baked art. |
+| Draw, measure and input, UI engine 547–575, 669–756, 853–935 and 957–994 | The renderer paints a shadow before the face, implements an independent emboss layer and moves the pressed face. Near-mirrored source vertices have historical asymmetries; a consistently mirrored rounded contour is a deliberate skill decision. Measure nested content separately from draw poses and input eligibility. |
+
+The supplied crops confirm the hierarchy visually. Rounding and rim strength,
+Noto Sans, outer rail gutters, landscape preference and fully opaque adapted
+dialogs are project decisions, not claims about the source. The [renderer recipe](render-recipe.md) records layout measurement (UI engine
+120–246), light geometry (movable engine 71 and 459–461), the press and focus
+passes (UI engine 669–850), and overlay entry and dismissal (button callbacks
+1328–1372). This was a targeted audit from builder through renderer/input, not a source framebuffer comparison
+or a manual read of all gameplay lines.
+
+## Rail placement: what the screenshots and source establish
+
+- The play and shop screenshots show the same uninterrupted rail from the first to last scanline, with a visible *horizontal* outer gutter. The shop sign occupies the upper bay; the run HUD remains lower. Geometry in the screenshots is the placement evidence.
+- In the archive, the game builds the run HUD separately from the blind HUD (game 2396–2407). The shop builds a separate sign and anchors it to the existing HUD's blind row (UI definitions 637–692); it does not replace the score, paired calculation or action/counter cluster (UI definitions 1274–1415).
+- The earlier web adaptation confused lateral inset with all-edge margin and made the top context permanent. The rebuilt rail uses one scene-spanning plane and keeps the context separate from the mounted HUD.

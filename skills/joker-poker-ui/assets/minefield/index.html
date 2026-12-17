@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minefield · Five-Minute Sweep</title><meta name="description" content="A five-minute Minesweeper game and a live Joker Poker UI design study.">
+<link rel="stylesheet" href="./ui.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="clear-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4zM7 7v10h10V7z" fill-rule="evenodd"/><path fill="currentColor" d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="flag-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h3v2h12v10H8v3h4v3H3v-3h2z"/></symbol>
+  <symbol id="mine-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2h4v5h3l3-3 2 2-3 3v3h3v4h-4v3h-3v3h-4v-3H8v-3H3v-4h4V9L4 6l2-2 3 3h1z"/><path fill="var(--mine-hole,#291c19)" d="M10 10h3v3h-3z"/></symbol>
+  <symbol id="reset-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5h3v4h4V6h3V4h5v2h3v3h2v7h-2v3h-3v2h-7v-3h7v-3h2v-5h-2V8h-5v2H9v3H2z"/></symbol>
+  <symbol id="read-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4zm4 4v2h8V8zm0 4v2h8v-2zm0 4v2h5v-2z" fill-rule="evenodd"/></symbol>
+  <symbol id="clock-mark" viewBox="0 0 72 72">
+    <path fill="#172b31" d="M14 4h44v5h7v7h4v40h-4v7h-7v5H14v-5H7v-7H3V16h4V9h7z"/>
+    <path fill="#8db8ae" d="M15 9h42v5h6v7h3v30h-3v7h-6v5H15v-5H9v-7H6V21h3v-7h6z"/>
+    <path fill="#233740" d="M16 12h40v6h6v7h2v22h-2v7h-6v6H16v-6h-6v-7H8V25h2v-7h6z"/>
+    <path fill="#dfb991" d="M28 16h16v5H28zM34 25h4v13h10v4H34zM18 34h5v4h-5zm31 0h5v4h-5zM34 50h4v5h-4z"/>
+    <path fill="#f8e6ca" d="M34 34h5v5h-5z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#minefield">Skip to minefield</a>
+<div class="shell" data-scene>
+<main id="stage" aria-labelledby="title">
+  <header class="stage-head"><p class="kicker">FIVE-MINUTE SWEEP</p><h1 id="title">Minefield</h1><p class="deck">Clear the safe tiles before time runs out.</p></header>
+  <p class="rotate-tip">Landscape shows the board and Sweep desk side by side.</p>
+  <div class="play">
+    <div class="board-caption"><p class="map-name">FIELD MAP <span>9 × 9</span></p><span class="mobile-clock"><strong id="mobile-clock">05:00</strong><span id="mobile-clock-label">Time left</span></span></div>
+    <div class="board-frame raised" id="minefield">
+      <div class="grid" id="board" role="grid" aria-label="Minefield, 9 rows by 9 columns" aria-describedby="grid-help"></div>
+    </div>
+    <p id="grid-help" class="sr-only">Arrow keys move. Enter or Space uses the current tool. F toggles a flag on the focused tile.</p>
+    <div class="controls" aria-label="Minefield tools">
+      <div class="tools" role="group" aria-label="Tile action">
+        <button class="raised action mode" id="reveal-mode" type="button" aria-pressed="true"><span><svg><use href="#clear-mark"/></svg> Reveal</span></button>
+        <button class="raised action mode" id="flag-mode" type="button" aria-pressed="false"><span><svg><use href="#flag-mark"/></svg> Flag</span></button>
+      </div>
+      <button type="button" class="raised action primary" id="restart"><span><svg><use href="#reset-mark"/></svg> New field</span></button>
+    </div>
+    <p id="receipt" class="receipt" role="status">Pick any tile. Your first reveal is safe and starts the clock.</p>
+  </div>
+  <div class="stage-aux"><button class="raised action" type="button" id="briefing-toggle" aria-expanded="false" aria-controls="field-briefing"><span><svg aria-hidden="true"><use href="#read-mark"/></svg> Field briefing</span></button></div>
+</main>
+<aside class="spine" aria-label="Sweep desk" data-run-rail>
+  <div class="rail-context">
+    <section id="field-briefing" class="raised field-briefing" aria-labelledby="briefing-title" hidden>
+     <svg class="clock-art" aria-hidden="true"><use href="#clock-mark"/></svg>
+     <div><h2 id="briefing-title">Field briefing</h2><p class="briefing-detail">First reveal is safe. Read the numbers, flag hazards, and clear all 71 safe tiles.</p><p class="briefing-short">First reveal is safe.</p></div>
+    </section>
+  </div>
+  <div class="run-hud" data-run-hud>
+   <section class="raised summary run-summary" aria-labelledby="phase-label" data-hud-row>
+     <span id="phase-label">Field<br>status</span><strong class="well" id="phase">Ready</strong>
+   </section>
+   <section class="raised readout run-readout" aria-label="Clock and progress" data-hud-row>
+     <div class="live-values">
+      <div class="well clock-well"><p id="clock-label">Time left</p><strong id="clock" role="timer">05:00</strong></div>
+      <div class="well progress-numbers"><span>Safe tiles</span><strong><span id="clear-count">0</span><small> / 71</small></strong></div>
+     </div>
+     <div class="progress-track"><progress id="progress" max="71" value="0" aria-label="Safe tiles revealed"></progress></div>
+     <p id="clock-note">Starts on first reveal</p>
+   </section>
+  <div class="lower" data-hud-row>
+    <div class="desk-actions">
+      <button type="button" class="raised action" id="rules"><span><svg><use href="#read-mark"/></svg> Rules</span></button>
+      <button type="button" class="raised action" id="design"><span><svg><use href="#clear-mark"/></svg> Design notes</span></button>
+    </div>
+    <div class="metrics">
+      <div class="raised stat"><span>Mines</span><b class="well">10</b></div>
+      <div class="raised stat"><span>Flags</span><b class="well" id="flags">0</b></div>
+      <div class="raised stat full"><span>Active tool</span><b class="well" id="tool">Reveal</b></div>
+      <div class="raised stat"><span>Grid</span><b class="well">9×9</b></div>
+      <div class="raised stat"><span>Limit</span><b class="well">5 min</b></div>
+    </div>
+  </div>
+  </div>
+</aside>
+</div>
+
+<dialog id="info" aria-labelledby="dialog-heading">
+ <div class="dialog-frame raised">
+  <div class="dialog-face">
+   <h2 id="dialog-heading"></h2><div class="well dialog-paper"><div id="dialog-content" tabindex="0" aria-label="Dialog details"></div></div>
+   <form class="dialog-footer" method="dialog"><button type="submit" class="raised action"><span>Back to field</span></button></form>
+  </div>
+ </div>
+</dialog>
+<script type="module" src="./ui.mjs"></script>
+</body></html>
