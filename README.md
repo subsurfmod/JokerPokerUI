@@ -1,16 +1,22 @@
-# Joker Poker UI: Game UI & Motion Agent Skill
+# Joker Poker UI · Center First
 
-**Build interfaces that feel like objects on a table.** Joker Poker UI is a [Agent Skill](https://agentskills.io/specification) for tactile game menus, HUDs, inventories, and cards. Adapt the same stepped shapes, hard shadows, and motion hierarchy to websites and graphic design.
+**An Agent Skill for tactile, center-first interfaces.** Put the main thing in the center: the board you’re playing, the choice you’re making, or the game you came to see. Keep the same sidebar silhouette around it: a continuous dark spine, stepped inset wells, and a compact split for actions and metrics. What goes in the sidebar, and which side it sits on, depends on the project.
 
-[Read the skill](skills/joker-poker-ui/SKILL.md) · [Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [SVG art workflow](skills/joker-poker-ui/references/svg-art.md) · [Run the demo](#run-the-reference)
+[Install the skill](#install) · [Latest release: v1.1.0](https://github.com/subsurfmod/JokerPokerUI/releases/tag/v1.1.0) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [Run the examples](#run-the-examples)
 
-![Signal Table showing a stepped action rail, charge HUD and a hand of four signal cards](docs/preview.png)
+![Market Circuit: the board and roll action are centered, with balance and ledger in the signature left sidebar](docs/layouts/property.png)
 
-[Compact viewport preview](docs/preview-mobile.png)
+## One sidebar, three different jobs
 
-## Layout Lab: three non-card examples
+| Example | First thing you see | What the sidebar does |
+| --- | --- | --- |
+| [Opening Room · Chess](docs/layouts/chess.png) | A chessboard and replay controls | Keeps clocks and move history on the right |
+| [Market Circuit · Property](docs/layouts/property.png) | The board and its roll action | Groups balance, location, and ledger on the left |
+| [Night Relay · Studio site](docs/layouts/studio.png) | Original game art and the featured project | Holds build status and project navigation |
 
-The work comes first in the center. The signature sidebar keeps its dark spine, inset wells and compact action/metric split; the content and side can change. Run the [Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/) using the local server below, or compare the rendered [chess](docs/layouts/chess.png), [property board](docs/layouts/property.png), and [game studio](docs/layouts/studio.png). See the [comparison gallery](docs/layouts/README.md) and [rail contract](skills/joker-poker-ui/references/center-first.md).
+[Compare the screenshots](docs/layouts/README.md) · [See the phone layout](docs/layouts/property-mobile.png) · [Read the sidebar design guide](skills/joker-poker-ui/references/center-first.md)
+
+Cards are optional. The skill also covers game HUDs, menus, websites, and static graphics. It tells an agent to **make original SVG artwork and use it in the interface**, not hand over an unused icon sheet. It pairs deliberate motion with stable controls, visible keyboard focus, and a layout that keeps the main task first on small screens.
 
 ## Install
 
@@ -20,19 +26,11 @@ With a recent GitHub CLI that supports [`gh skill install`](https://cli.github.c
 gh skill install subsurfmod/JokerPokerUI joker-poker-ui --agent codex --scope project
 ```
 
-Or clone this repository and copy the **entire** `skills/joker-poker-ui` directory to `.agents/skills/` (Codex project), `~/.agents/skills/` (Codex user), or `.claude/skills/` (Claude Code project). Other Agent Skills hosts can import the same folder. In Codex, invoke it with `$joker-poker-ui`.
+Or clone this repository and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. In Codex, invoke it with `$joker-poker-ui`. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same directory.
 
-## What it gives an agent
+Try: “Use `$joker-poker-ui` to design a studio homepage. Lead with the flagship game and its main action, use the signature rail for build status and other projects, and generate original SVG art. Show me desktop and phone layouts.”
 
-- **Game UI:** build a controller-friendly HUD, inventory, shop, or card hand with a readable resting pose, visible focus, and local result feedback.
-- **Web design:** adapt the stepped edges and hard-shadow controls to a landing page without sacrificing semantic HTML or small-screen readability.
-- **Graphic design:** transfer the typographic rhythm, shadows, and tonal hierarchy to a poster or stream slate. No animation required.
-- **SVG art that ships:** generate a shared icon family and original illustrations, then mount and verify them in the actual controls and screen. The demo has an original crest, four illustrated cards, and distinct action and status icons.
-- **Fidelity and adaptation:** use exact measured tokens and motion math where they matter, and label any deliberate departures instead of claiming pixel parity.
-
-Try: “Use `$joker-poker-ui` to design a deck inventory. Show idle, focused, selected, committed, and disabled states at desktop and compact sizes. Include reduced motion.”
-
-## Run the reference
+## Run the examples
 
 From the repository root:
 
@@ -40,11 +38,18 @@ From the repository root:
 python3 -m http.server 8000
 ```
 
-Open [Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/) and select cards using the mouse or keyboard. Transmit to see contributors resolve before the total. Toggle reduced motion under Options. There is no build, framework, remote asset, or poker runtime.
+- **[Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/):** switch between chess, property, and studio layouts to see the same sidebar doing three jobs.
+- **[Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/):** the original card-motion study. Select cards and transmit to see local feedback resolve into a total. [View its screenshot](docs/preview.png).
+
+No build step, framework, remote assets, or poker runtime.
+
+## Design references
+
+[Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [SVG art workflow](skills/joker-poker-ui/references/svg-art.md) · [Game, web and graphic adaptations](skills/joker-poker-ui/references/adaptations.md)
 
 ## Provenance and credits
 
-This is an independent study of UI and motion principles observed in Balatro, by LocalThunk and Playstack. It is not affiliated with or endorsed by them. It distributes no game source, archive, game art, audio, or copied shaders. Signal Table uses its own visuals, names, and data. The [MIT license](LICENSE) covers the project’s original work; the bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) has [separate attribution terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
+This is an independent design study. It takes cues from Balatro by LocalThunk and Playstack, and compares board layouts with Chess.com and Richup.io. It is not affiliated with them and distributes no original game code, archive, screenshots, art, audio, or shaders. The [MIT license](LICENSE) covers this project’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) has [separate attribution terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
 
 ## Verify and contribute
 
@@ -53,4 +58,4 @@ node --test tests/*.test.mjs
 python3 scripts/validate.py
 ```
 
-See [contributing](CONTRIBUTING.md) and the [source audit and fidelity limits](skills/joker-poker-ui/references/evidence.md).
+[Contributing](CONTRIBUTING.md) · [Source audit and fidelity limits](skills/joker-poker-ui/references/evidence.md)
