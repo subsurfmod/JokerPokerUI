@@ -13,7 +13,7 @@ const field = $("#field"), ctx = field.getContext("2d");
 const receipt = $("#receipt"), buttons = [], started = performance.now() / 1000;
 const totals = () => [...state.chosen].reduce((r, i) => ({charge:r.charge + items[i].charge,gain:r.gain + items[i].gain}), {charge:0,gain:1});
 function counters(v) {
-  $("#charge").textContent = v.charge; $("#gain").textContent = v.gain;
+  $("#charge").textContent = v.charge; $("#gain").textContent = v.gain; $("#projected").textContent = v.charge * v.gain;
   $("#last").textContent = state.last;
   $("#round").textContent = String(state.round).padStart(2, "0");
 }
@@ -74,7 +74,7 @@ async function transmit() {
   clearEffects(); render();
   const presentation = performance.now()/1000;
   const present = (v) => {
-    $("#charge").textContent=v.charge; $("#gain").textContent=v.gain;
+    $("#charge").textContent=v.charge; $("#gain").textContent=v.gain; $("#projected").textContent=v.charge*v.gain;
   };
   const wait = async (ms) => {
     const deadline = performance.now()+ms;
@@ -103,7 +103,7 @@ $("#send").addEventListener("click", transmit);
 $("#reset").addEventListener("click", reset);
 $("#settings").addEventListener("click", () => $("#options").showModal());
 $("#reference").addEventListener("click", () => $("#guide").showModal());
-for (const el of document.querySelectorAll(".chunk")) {
+for (const el of document.querySelectorAll(".btn")) {
   let clear;
   el.addEventListener("click", () => {
     if (reduce()) return;
@@ -115,13 +115,13 @@ for (const [dialog, trigger] of [["#guide","#reference"],["#options","#settings"
   $(dialog).addEventListener("close", () => $(trigger).focus());
 }
 let last = started, prevBackground = -Infinity, previousTheme = -1, image;
-let palette = [[25,51,46],[39,78,64],[56,102,81],[71,122,94]];
+let palette = [[22,28,45],[32,44,65],[39,51,77],[49,62,91]];
 function backdrop(time) {
   if (!ctx) return;
   const compact = reduce(), freeze = compact ? 1 : 0;
   if (previousTheme === freeze && (compact || time - prevBackground < .08)) return;
   previousTheme = freeze; prevBackground = time;
-  const aspect = Math.max(.25,window.innerWidth / Math.max(1,window.innerHeight));
+  const aspect = Math.max(.25,field.clientWidth / Math.max(1,field.clientHeight));
   const w = Math.round(320 * aspect/Math.hypot(1,aspect)), h = Math.round(320/Math.hypot(1,aspect));
   if (!image || w !== field.width || h !== field.height) {
     field.width = w; field.height = h; image = ctx.createImageData(w,h);
@@ -162,6 +162,6 @@ render(); requestAnimationFrame(tick);
 
 import("../design-system/theme.mjs").then(({mix})=>import("../design-system/picker.mjs").then(({initPicker})=>
   initPicker($("#theme-picker"),"e65747f5c46bfaeb9590dcca",({colors})=>{
-    palette=[.23,.31,.4,.5].map(n=>mix("#101015",colors[0],n).slice(1).match(/../g).map(n=>parseInt(n,16)));
+    palette=[.34,.38,.42,.46].map(n=>mix("#101015",colors[0],n).slice(1).match(/../g).map(n=>parseInt(n,16)));
     previousTheme=-1;
   }))).catch(()=>{$("#theme-picker").replaceChildren(new Option("Palette catalogue unavailable",""));});

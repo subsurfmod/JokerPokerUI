@@ -33,3 +33,11 @@ test("test extremes, invalid inputs and editable color roles",()=>{
  assert.notEqual(themeFrom(p.palettes[0].colors).field,themeFrom(p.palettes[75].colors).field);
  assert.throws(()=>themeFrom(["#ffffff"]),TypeError);
 });
+
+test("changing the smallest swatch does not change supporting roles or card paint",()=>{
+ const original=themeFrom(["#e65747","#f5c46b","#faeb95","#90dcca"]);
+ const changed=themeFrom(["#e65747","#f5c46b","#faeb95","#37164e"]);
+ for(const key of ["bg","field","slab","ledge","well","tone","cool","warm","card-paper","card-selected","selection-border"])assert.equal(original[key],changed[key],key);
+ assert.notEqual(original.signal,changed.signal);
+ for(const r of p.palettes){const t=themeFrom(r.colors);assert.ok(contrast(t["card-ink"],t["card-paper"])>=4.5);assert.ok(contrast(t["card-ink"],t["card-selected"])>=4.5);}
+});

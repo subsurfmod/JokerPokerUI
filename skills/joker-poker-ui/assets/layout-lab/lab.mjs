@@ -32,7 +32,7 @@ function symbol(path,viewBox="0 0 24 24"){
 }
 function btn(label,action,{icon,minor=false,disabled=false}={}){
   const b=el("button");b.type="button";b.className=minor?"btn minor":"btn";b.disabled=disabled;
-  if(icon)b.append(symbol(icons[icon]));b.append(document.createTextNode(label));
+  const content=el("span");content.className="btn-content";if(icon)content.append(symbol(icons[icon]));content.append(document.createTextNode(label));b.append(content);
   b.addEventListener("click",()=>action(b));return b;
 }
 function rail({cap,heroLabel,heroValue,heroMeta,thinLabel,thinValue,readoutLabel,readout,metrics,actions}){
@@ -144,6 +144,6 @@ function studio(focus){
 }
 if(id==="chess"){state.ply=4;chess();}else if(id==="property")property();else studio();
 
-const initialThemes={chess:"16115e3730aaff653fffc85c",property:"ff9808eccea8a98585494848",studio:"3300728c0dceec5f0af3b33e"};
+const initialThemes={chess:"16115e3730aaff653fffc85c",property:"f5efe34f5b2ab8892dd8c9a8",studio:"3300728c0dceec5f0af3b33e"};
 import("../design-system/picker.mjs").then(({initPicker})=>initPicker($("#theme-picker"),initialThemes[id]))
   .catch(()=>{$("#theme-picker").replaceChildren(new Option("Palette catalogue unavailable",""));});

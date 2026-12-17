@@ -4,7 +4,7 @@ Times below are seconds; angles are radians. Treat these as translation targets,
 
 | Channel | Source behavior | When to use |
 | --- | --- | --- |
-| Press | Keep active visual for 0.10 s; sink depth; face scale 0.985 | Any committed control, never change hitbox |
+| Press | Source reference: hold active visual 0.10 s. In a port, move face and label toward the exterior shadow; the actual hit rectangle and captured state stay fixed | Any committed control, never change hitbox |
 | Hand | For centered index q=(i−(n+1)/2)/n, angle 0.20q, vertical arc abs(0.50q)−0.20 units; add 0.02 sin(2t+x) radians and 0.03 sin(0.666t+x) units; selected rises 0.20×height | A spread of selectable objects; weaker 0.10 fan and half lift for a shelf |
 | Flip | Pinch width at 8 full widths/s, swap art at zero, then grow at same rate (0.125 s each half) | Reveal information without sliding the anchor |
 | Dry impact | 0.40 s; start scale bias −0.6A and add target scale displacement A sin(50.8t)(1−t/0.4)^3; angle contribution R sin(40.8t)(1−t/0.4)^2 | Small competitive object feedback; start with A=.02/R=.012 for hover, A=.24/R=.04 for scoring impact; sign the rotation consistently or use seeded cosmetic variation |
@@ -16,6 +16,14 @@ Times below are seconds; angles are radians. Treat these as translation targets,
 ## Track real pose, not layout
 
 Keep an authoritative target and a visible pose. For frame real time Δ and a gameplay movement step h, decay the prior position increment by exp(−50Δ); blend in 35h times target minus current position with the remaining weight. Limit the two-dimensional increment magnitude to 70h, then integrate. Snap when each gap and increment is below .01 units. Angle and scale increments use exp(−190Δ) and exp(−60Δ) respectively to blend the corresponding target gap without the h gain. Add 0.015 times horizontal increment/h to the target rotation for travel lean. Guard h=0 and split unusually long frames; the bundled reference uses 1/60 presentation substeps (an explicit portability choice).
+
+## Press continuity
+
+The raised shadow is a stationary sibling behind the painted face, not an inset
+stroke. Move the face and its label toward that shadow on press, then restore
+them together. Do not translate the wrapper, change the corner mask, or leave
+a static label behind when the face descends. With reduced motion, retain an
+immediate visible state change without spatial translation.
 
 ## Sequence by cause
 

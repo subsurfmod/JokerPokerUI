@@ -35,3 +35,15 @@ reproduction, a 24×16 chess-sidebar patch was one RGB color in the raw
 capture; both the old gallery image and a repeat of the old export contained
 the same 11 dark speckles in that patch. No theme, layout, or live UI code
 was changed to remove an export artifact.
+
+### Runtime conformance checks
+
+The current game and catalogue demos use the continuous side rail at desktop
+widths and put it after the primary task on phones. Chromium captures at
+1440×900/DPR 1 and 390×844/DPR 2 verify the sidebar, palette roles and button
+press behavior on the Signal Table and layout studies. Four actual rail
+components in each capture (cap, readout, metric, button) were sampled across
+their lower boundary: face color, then a distinct exterior shadow strip,
+then the substrate. A separate token check confirms changing only palette
+slot 4 leaves the field, structure, card selection and supporting values
+unchanged. These checks are not a claim of parity across every renderer.

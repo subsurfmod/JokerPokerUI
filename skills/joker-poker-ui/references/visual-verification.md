@@ -29,8 +29,7 @@ evidence, not as reusable shipped pixels.
   silhouette is a documented exception, not an accidental fourth style.
 - Reuse the exact mask for face, side depth and relief. Recessed wells and
   controls may use a documented size tier, never independently drawn
-  quadrants. Use opaque hard layered fills, not an inset border that cuts
-  through the steps or a blur that leaves a halo. Keep hover, pressed,
+  quadrants. For raised faces, use hard layered fills: the same reflected mask on a separate shadow below the face; no inset shadow, bottom border, blur, or clipped drop. Recessed content uses nesting and a darker fill. Keep hover, pressed,
   focused and disabled silhouettes stable; move only cosmetic layers.
   Focus may be a separate high-contrast boundary, not a substitute for
   a correctly shaped face.
@@ -39,7 +38,7 @@ evidence, not as reusable shipped pixels.
   top/bottom joins, silhouette mirroring, shadow direction, pixel grid,
   focus clipping and unintended one-pixel seams. In tests, compare
   mirrored corner coverage or pixel masks with an explicit tolerance;
-  computed CSS alone does not rule out a device-pixel seam.
+  computed CSS alone does not rule out a device-pixel seam. Sample the rendered bottom edge: last inside pixel is face, first rows below it are the shadow, next row is the underlying plane. Fail if no exterior shadow pixels exist or the bottom inside row contains a fake shadow stripe. Repeat for a rail well and a button in normal/pressed state.
 
 ## Capture matrix
 
@@ -47,7 +46,7 @@ evidence, not as reusable shipped pixels.
 | --- | --- | --- |
 | Screens | Desktop, short desktop or 1280×720, narrow phone, and relevant touch/controller layout | First read, center axis, rail grouping, title/caption baselines, board ratio, edges, gap rhythm, viewport safe areas, true empty space, no surprise scrolling or overlap |
 | Components | Rest, pointer hover, keyboard focus, press/release, selected, disabled; loading, empty, error, success where applicable | Stable hitbox and reserved focus space, sharp icon silhouette, correct stacking, consistent text/icon centering, disabled reason, current status not hue alone |
-| Type and color | Normal plus 125–130%/larger text; long real copy and localized extremes; three palette directions; grayscale | Loaded face not fallback, pixel sampling when intended, no orphaned glyph or split clock, actual foreground/background pairs, proportional accent footprint, optical alignment |
+| Type and color | Normal plus 125–130%/larger text; long real copy and localized extremes; three palette directions; grayscale | Loaded face not fallback, pixel sampling when intended, no orphaned glyph or split clock, actual stage, rail, selection, primary action and foreground/background pairs; role 4 must not leak into counters; proportional accent footprint, optical alignment |
 | Inputs | Keyboard traversal and return, touch sizes, controller direction if supported, double activation, open/dismiss and focus return | Native control semantics; no hover-only knowledge, focus traps or hidden scroll; clear one next action; no authority from visuals |
 | Motion | Same fixture and interaction, normal and reduced; before, first changed, midpoint(s), last moving, settled; also interrupt/reverse | No geometry/stacking jump at boundary, no repeated entrance, brightness/opacity dip, lingering old content, shadow pop, or repaint order swap. State remains legible without movement. |
 | Artwork | Actual screen crops plus native export | Correct asset, uncut focal artwork, crisp scaling, no fake placeholders, no unexpected chrome or alpha fringe |
@@ -64,6 +63,16 @@ evidence, not as reusable shipped pixels.
   screenshot, isolate the export step before changing palette, corner or
   rendering code. A deliberate dithered artwork layer is a different case:
   confine it to the authored layer and do not dither the entire screenshot.
+
+## Follow the change through the whole project
+
+For every edit, list affected paths **before** calling it fixed: all screens
+using the changed component or tokens, all affected states, screen sizes,
+themes and input methods, and every derived screenshot, guide and example.
+Review each consumer that exists in the project, not just the one in the
+reported screenshot. If a shared label or theme rule changed, check the
+neighboring controls and the published gallery too. Re-run the relevant tests
+plus the unaffected core journeys, and record anything you could not verify.
 
 ## Close the review loop
 

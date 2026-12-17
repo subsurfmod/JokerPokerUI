@@ -32,17 +32,28 @@ export function themeFrom(colors) {
   if(!Array.isArray(colors)||colors.length!==4||!colors.every(isHex))throw new TypeError("Four ordered colors required");
   const [field,structure,selection,signal]=colors;
   // Derived dark surfaces preserve slot hue but deliberately reduce luminance.
-  const deep="#101015", variant=(c,value)=>mix(deep,c,value);
-  const bg=variant(field,.22), ground=variant(field,.36), slab=variant(structure,.31);
-  const ledge=variant(structure,.38), well=variant(structure,.19), well2=variant(structure,.26);
-  const ink="#fbfaf5", lightBackgrounds=[bg,ground,slab,ledge,well,well2];
+  const deep="#101015", ink="#fbfaf5";
+  const variant=(c,value)=>{
+    for(let weight=value;weight>0;weight-=.02){
+      const result=mix(deep,c,weight);
+      if(contrast(ink,result)>=5.2)return result;
+    }
+    return deep;
+  };
+  const bg=variant(field,.32), ground=variant(field,.51), slab=variant(structure,.32);
+  const ledge=variant(structure,.39), well=variant(structure,.19), well2=variant(structure,.26);
+  const lightBackgrounds=[bg,ground,slab,ledge,well,well2];
   const safe=(color)=>inkFor(color,lightBackgrounds)??ink;
   const signalHover=mix(signal,on(signal),.08);
+  const cardPaper=mix("#f4f1e9",structure,.17), cardSelected=mix("#f4f1e9",selection,.37);
   return { bg, field:ground, slab, ledge, well, well2, line:variant(structure,.10),
     ink, soft:safe(mix(field,"#ffffff",.58)), tone:safe(selection),
-    warm:safe(signal), cool:safe(structure), signal, "on-signal":on(signal),
+    warm:safe(selection), cool:safe(structure), signal, "on-signal":on(signal),
     "signal-hover":signalHover, "signal-hover-ink":on(signalHover),
     "signal-icon-invert":String(on(signal)==="#ffffff"?1:0), "signal-hover-icon-invert":String(on(signalHover)==="#ffffff"?1:0),
+    "card-paper":cardPaper,"card-selected":cardSelected,"card-rule":inkFor(structure,[cardPaper],3)??on(cardPaper),
+    "card-ink":inkFor("#18202d",[cardPaper,cardSelected])??"#000000",
+    "selection-border":inkFor(selection,[cardSelected],3)??on(cardSelected),
     "palette-field":field,"palette-structure":structure,"palette-selection":selection,"palette-signal":signal };
 }
 export function applyTheme(root, colors) {

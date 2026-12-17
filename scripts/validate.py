@@ -18,6 +18,19 @@ for md in root.rglob("*.md"):
     for ref in re.findall(r"\]\(([^\s)]+)\)", md.read_text()):
         if not ref.startswith(("https://", "http://", "#", "mailto:")):
             assert (md.parent / ref.split("#")[0]).exists(), (md, ref)
+readme = (root / "README.md").read_text()
+gallery = readme.split("## Example gallery", 1)[1].split("## Install", 1)[0]
+embedded = set(re.findall(r'(?:src="|!\[[^\]]+\]\()([^"\s)]+\.png)', gallery))
+assert len(embedded) >= 5, "README needs five distinct visible screenshots"
+for screenshot in embedded:
+    assert (root / screenshot).is_file(), f"Missing gallery screenshot: {screenshot}"
+for html in (skill / "assets").rglob("index.html"):
+    for ref in re.findall(r'(?:src|href)="([^"\s]+)"', html.read_text()):
+        if not ref.startswith(("https://", "http://", "#", "data:", "mailto:")):
+            path = ref.split("#", 1)[0].split("?", 1)[0]
+            assert (html.parent / path).exists(), (html, ref)
+assert not any(re.search(r"box-shadow\s*:[^{};]*\binset\b", css.read_text())
+               for css in (skill / "assets").rglob("*.css")), "No inset shadow in demo surfaces"
 font = skill / "assets/fonts/m6x11plus.ttf"
 assert hashlib.sha256(font.read_bytes()).hexdigest() == "2e4bdf8191d37ce626ef18287b541e982292b2377fff56e40f3a729992127728"
 tokens = json.loads((skill / "assets/tokens.json").read_text())

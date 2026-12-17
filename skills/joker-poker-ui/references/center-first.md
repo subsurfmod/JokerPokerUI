@@ -1,7 +1,6 @@
 # Center first, signature rail
 
-The sidebar treatment is the fixed visual signature. **Its placement and
-contents are variable.** Start from the pictured Balatro-style spine, not a
+The sidebar treatment is the fixed visual signature on every desktop interactive screen this skill presents as compliant. **Only placement, contents and theme change.** A floating HUD, disconnected card stack or footer rail is not the signature sidebar. Start from the pictured Balatro-style spine, not a
 floating analytics card or a generic website nav. Keep the center for the
 thing the person opened the screen to do, see or decide.
 
@@ -19,7 +18,7 @@ The adaptation lab uses a 216–370 px desktop clamp.
 | A single continuous, opaque dark spine; firm vertical edge rules; compact inset gutters | Left or right of the available stage, depending on context and reading order |
 | A short cap; a deep hero bay with emblem and a single dominant status/value; a thin label/value bar; one recessed activity/readout well | Exact labels, art, data, and which bay is most important; compress unused groups rather than showing placeholder chrome |
 | Bottom split: narrow vertical stack of block controls; beside it, 2-up counters, one wide value, then 2-up counters | Commands, icons, information density and ordering; fold secondary tools rather than adding unrelated controls |
-| Stepped/beveled inside corners, small 6–10 px-equivalent gaps at reference scale, hard downward relief; face, well and keyline separate even in grayscale | Theme pigments, type family, art, localization and medium. Keep the lightness steps and role hierarchy, not mandatory green felt or pixel text |
+| Stepped/beveled inside corners, small 6–10 px-equivalent gaps at reference scale, hard downward relief that physically extends outside raised faces; well depth comes from smaller nested planes, not inset shadows | Theme pigments, type family, art, localization and medium. Keep the lightness steps and role hierarchy, not mandatory green felt or pixel text |
 
 A busy turn can shift emphasis inside the existing rail without moving the
 whole layout. Attach a clock to the player or active side, not to an arbitrary
@@ -38,7 +37,7 @@ become an editorial strip, not a stack of fake buttons.
    proximity to the relevant player or item. Push past events and social tools
    to a quieter side or a disclosure. Color and animation in the rail should
    not outperform the primary stage; keep background texture behind safe tones.
-3. Place the natural main action in or adjacent to the central task, not also
+3. Put palette role 1 on the stage field, role 2 on the rail and surface family, role 3 on real selections, and role 4 on one immediate signal or primary action. Place the natural main action in or adjacent to the central task, not also
    in the rail. Preserve stable edges if the rail changes side, text expands,
    numbers tick, or the nearest inspector opens. Track status with real data.
 4. Reflow at a content breakpoint: show the stage first, retain a short
@@ -57,6 +56,8 @@ become an editorial strip, not a stack of fake buttons.
 - **Game studio website:** center the flagship art and its primary call to
   action; use the right spine for current build, channels and the project
   catalogue. Body copy can use a normal UI font and document scrolling.
+
+- **Card HUD:** keep the selected hand and commit control centered, and put target, latest result, calculation, options and counters in the [full-height Signal Table sidebar](../assets/reference/index.html).
 
 See the [interactive Layout Lab](../assets/layout-lab/index.html) for those
 three implementations. Their roles were informed by the supplied references

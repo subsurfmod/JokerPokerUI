@@ -39,7 +39,7 @@ icon language in the composition instead of putting a sprite sheet beside it.
 
 ## Reference
 
-[Signal Table](../assets/reference/index.html) mounts a distinct
+[Signal Table](../assets/reference/index.html) uses a full-height signature rail and mounts a distinct
 [crest](../assets/reference/art/signal-crest.svg), custom action icons such as
 [transmit](../assets/reference/art/transmit.svg) and [reset](../assets/reference/art/reset.svg),
 paired meter marks, and four themed card illustrations such as

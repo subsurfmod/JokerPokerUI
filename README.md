@@ -31,12 +31,12 @@ Original project art leads the page. Build status and project switching live in 
 <td width="50%" valign="top">
 <a href="docs/preview.png"><img src="docs/preview.png" width="100%" alt="Signal Table, an illustrated hand of four cards with a score HUD and tactile controls"></a><br>
 <strong>04 · Signal Table · Card HUD</strong><br>
-Original SVG sprites, a fanned hand, tactile buttons, and feedback that lands where the score changes.
+A centered hand and commit action, with a continuous score rail, original SVG sprites, and cast shadows below the faces.
 </td>
 <td width="50%" valign="top">
 <a href="docs/palette/catalogue.png"><img src="docs/palette/catalogue.png" width="100%" alt="Color Lab, a filterable grid of weighted Color Hunt palettes above a live UI preview"></a><br>
 <strong>05 · Color Lab · Design workbench</strong><br>
-Filter 239 palettes, see which hue leads, then apply the result to the same interface.
+Browse 239 ordered palettes in the center. Use the right rail to inspect weights and filter by family or hex.
 </td>
 </tr>
 </table>

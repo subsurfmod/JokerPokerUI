@@ -25,7 +25,7 @@ first swatch may be a very broad quiet paper surface.
 | 41% · Field | Shell, arena, hero ground or paper; derive low-noise variants if the source hue is vivid | Four equal stripes or a bright field that obscures the subject |
 | 26% · Structure | Rail, structural wells, recurrent surfaces | Fine print or every border painted saturation-first |
 | 18% · Selection | Current item, state or value highlight, important local art | Using it for everything interactive |
-| 15% · Signal | One primary CTA or one immediate state marker; in a restrained UI it may occupy far less than 15% | Repeating the same loud fill in the rail, footer, and modal |
+| 15% · Signal | One primary CTA or one immediate state marker; in a restrained UI it may occupy far less than 15% | Repeating the same accent in the rail, footer, modal, or ordinary numerical counters |
 
 Commit to an intended theme, not a default green skin. Test at least three
 genuinely distinct candidates on the **same real screen and content** before
@@ -41,7 +41,7 @@ from approved brand references, not remembered hex codes.
   light themes as independent tonal systems rather than inverting pixels.
   The included runtime derives dark surfaces; this is a reference choice,
   not a mandate that downstream projects use a dark theme.
-- Declare a paired ink per fill and state. Verify actual resting and hover
+- In the actual UI, measure the stage, rail, selected object and primary action against their assigned roles. Changing only slot 4 must not recolor the first three. Keep authored illustration colors separate from UI role accounting. Declare a paired ink per fill and state. Verify actual resting and hover
   backgrounds, composited overlays and image-backed labels. Normal text
   needs 4.5:1; large text and meaningful non-text boundaries/icons need
   3:1. Use a focus treatment that survives adjacent fills, not one
