@@ -1,10 +1,10 @@
 import { handPose, trackPose, impact, flip, glyphReveal } from "./motion.mjs";
 const $ = (s) => document.querySelector(s);
 const items = [
-  { name:"Beacon", icon:"✦", charge:20, gain:0 },
-  { name:"Lattice", icon:"▧", charge:35, gain:0 },
-  { name:"Phase", icon:"◈", charge:0, gain:2 },
-  { name:"Relay", icon:"✚", charge:15, gain:1 },
+  { name:"Beacon", icon:"beacon.svg", charge:20, gain:0 },
+  { name:"Lattice", icon:"lattice.svg", charge:35, gain:0 },
+  { name:"Phase", icon:"phase.svg", charge:0, gain:2 },
+  { name:"Relay", icon:"relay.svg", charge:15, gain:1 },
 ];
 const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const state = { chosen: new Set(), round: 1, last: 0, busy: false, revision: 0 };
@@ -34,10 +34,11 @@ items.forEach((item, i) => {
   el.className = "card"; el.type = "button";
   el.setAttribute("aria-label", `${item.name}, ${label(item)}`);
   const art = document.createElement("span"); art.className = "art"; art.setAttribute("aria-hidden","true");
-  for (const [kind, value] of [["strong",item.name],["span",item.icon],["small",label(item)]]) {
-    const part = document.createElement(kind); if (kind === "span") part.className = "icon";
-    part.textContent = value; art.append(part);
-  }
+  const name = document.createElement("strong"); name.textContent = item.name;
+  const picture = document.createElement("img"); picture.className = "card-illustration";
+  picture.src = new URL("./art/" + item.icon, import.meta.url).href; picture.alt = "";
+  const description = document.createElement("small"); description.textContent = label(item);
+  art.append(name, picture, description);
   const tag = document.createElement("span"); tag.className = "tag"; tag.setAttribute("aria-hidden","true");
   const b = { el, art, tag, impulse: -Infinity, amplitude: .02, angleAmplitude: .012, reveal: started + i * .10,
     pose: { x:0, y:0, scale:1, angle:0 } };

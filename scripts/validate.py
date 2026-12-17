@@ -2,6 +2,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 skill = root / "skills" / "joker-poker-ui"
@@ -24,4 +25,13 @@ assert all(re.fullmatch(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?", c) for c in token
 assert tokens["geometry"]["selectLiftRatio"] == .2
 assert "Daniel Linssen" in (font.parent / "NOTICE.md").read_text()
 assert "Daniel Linssen" in (skill / "assets/reference/index.html").read_text()
-print("Skill structure, local links, tokens, typeface identity/credits and no-source guard passed.")
+reference = skill / "assets/reference"
+wired = (reference / "index.html").read_text() + (reference / "app.mjs").read_text()
+icons = sorted((reference / "art").glob("*.svg"))
+assert len(icons) >= 10
+for icon in icons:
+    assert icon.name in wired, f"Orphan art: {icon.name}"
+    svg = ET.parse(icon).getroot()
+    assert svg.tag.endswith("}svg") and len(svg.get("viewBox", "").split()) == 4
+    assert not any(e.tag.split("}")[-1] in {"script", "foreignObject"} or any(k.lower().startswith("on") for k in e.attrib) for e in svg.iter())
+print("Skill structure, local links, tokens, typeface identity/credits, wired SVG assets and no-source guard passed.")

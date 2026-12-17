@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Joker Poker UI: an interactive reference for an open Agent Skill for game UI and motion.">
 <title>Joker Poker UI · Signal Table</title>
+<link rel="icon" type="image/svg+xml" href="./art/signal-crest.svg">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
 <main class="table">
 <header class="brand">
   <p class="eyebrow">JOKER POKER UI / INTERACTION STUDY 01</p>
-  <h1>SIGNAL TABLE</h1>
+  <div class="masthead"><img src="./art/signal-crest.svg" width="96" height="64" alt=""><h1>SIGNAL TABLE</h1></div>
   <p>Select one or more signal cards. Transmit to see how each contribution lands.</p>
 </header>
 <aside class="frame hud" aria-label="Transmission readout">
@@ -21,7 +22,7 @@
     <div class="measure"><span>Last transmission</span><output id="last">0</output></div>
   </div>
   <div class="well"><h2>Signal strength</h2>
-    <div class="operands"><div class="blue"><small>Charge</small><output id="charge">0</output></div><span aria-label="times">×</span><div class="red"><small>Gain</small><output id="gain">1</output></div></div>
+    <div class="operands"><div class="blue"><small><img class="control-icon" src="./art/charge.svg" alt=""> Charge</small><output id="charge">0</output></div><span aria-label="times">×</span><div class="red"><small><img class="control-icon" src="./art/gain.svg" alt=""> Gain</small><output id="gain">1</output></div></div>
   </div>
   <div class="well measure"><span>Selected</span><output id="selection">0 / 4</output></div>
   <div class="well measure"><span>Round</span><output id="round">01</output></div>
@@ -33,9 +34,9 @@
 </section>
 <footer class="frame controls">
   <nav aria-label="Table actions">
-    <button type="button" class="chunk blue" id="send" aria-describedby="receipt" disabled>TRANSMIT</button>
-    <span class="secondary-actions"><button type="button" class="chunk amber" id="settings">OPTIONS</button><button type="button" class="chunk red" id="reset">RESET</button></span>
-    <button type="button" class="chunk green" id="reference">REFERENCE</button>
+    <button type="button" class="chunk blue" id="send" aria-describedby="receipt" disabled><img class="control-icon" src="./art/transmit.svg" alt=""> <span>TRANSMIT</span></button>
+    <span class="secondary-actions"><button type="button" class="chunk amber" id="settings"><img class="control-icon" src="./art/options.svg" alt=""> <span>OPTIONS</span></button><button type="button" class="chunk red" id="reset"><img class="control-icon" src="./art/reset.svg" alt=""> <span>RESET</span></button></span>
+    <button type="button" class="chunk green" id="reference"><img class="control-icon" src="./art/reference.svg" alt=""> <span>REFERENCE</span></button>
   </nav>
 </footer>
 <small class="credit">Original study · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></small>

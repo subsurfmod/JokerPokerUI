@@ -2,7 +2,7 @@
 
 **Build interfaces that feel like objects on a table.** Joker Poker UI is a [Agent Skill](https://agentskills.io/specification) for tactile game menus, HUDs, inventories, and cards. Adapt the same stepped shapes, hard shadows, and motion hierarchy to websites and graphic design.
 
-[Read the skill](skills/joker-poker-ui/SKILL.md) · [Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [Run the demo](#run-the-reference)
+[Read the skill](skills/joker-poker-ui/SKILL.md) · [Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [SVG art workflow](skills/joker-poker-ui/references/svg-art.md) · [Run the demo](#run-the-reference)
 
 ![Signal Table showing a stepped action rail, charge HUD and a hand of four signal cards](docs/preview.png)
 
@@ -23,6 +23,7 @@ Or clone this repository and copy the **entire** `skills/joker-poker-ui` directo
 - **Game UI:** build a controller-friendly HUD, inventory, shop, or card hand with a readable resting pose, visible focus, and local result feedback.
 - **Web design:** adapt the stepped edges and hard-shadow controls to a landing page without sacrificing semantic HTML or small-screen readability.
 - **Graphic design:** transfer the typographic rhythm, shadows, and tonal hierarchy to a poster or stream slate. No animation required.
+- **SVG art that ships:** generate a shared icon family and original illustrations, then mount and verify them in the actual controls and screen. The demo has an original crest, four illustrated cards, and distinct action and status icons.
 - **Fidelity and adaptation:** use exact measured tokens and motion math where they matter, and label any deliberate departures instead of claiming pixel parity.
 
 Try: “Use `$joker-poker-ui` to design a deck inventory. Show idle, focused, selected, committed, and disabled states at desktop and compact sizes. Include reduced motion.”

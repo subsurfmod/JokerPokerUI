@@ -20,3 +20,13 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
 .card small{white-space:normal;line-height:.97;max-width:100%;text-wrap:balance}
 @media(max-width:420px){.card small{font-size:11px}.card strong{font-size:12px}.card .art{padding:5%}}
+.masthead{display:flex;gap:clamp(6px,1.5vw,22px);justify-content:center;align-items:center}
+.masthead img{width:clamp(41px,8vw,96px);height:auto;flex:none}
+.card-illustration{display:block;width:100%;max-height:100%;min-height:0;object-fit:contain}
+.card .art{grid-template-rows:auto minmax(0,1fr) auto}
+.control-icon{display:inline-block;width:1em;height:1em;vertical-align:-.08em;flex:none}
+.controls .chunk{display:inline-flex;justify-content:center;align-items:center;gap:.2em}
+.controls nav>.chunk{flex-direction:column}
+@media(max-width:420px){.masthead h1{font-size:clamp(28px,10.1vw,42px)}.controls .chunk{padding-inline:6px}.secondary-actions .control-icon{width:.82em;height:.82em}}
+.operands small{display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+@media(max-width:420px){.operands{gap:4px}.operands small{font-size:13px}.operands .control-icon{width:.85em;height:.85em}}
