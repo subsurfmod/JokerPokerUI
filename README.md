@@ -2,9 +2,13 @@
 
 **An Agent Skill for tactile, center-first interfaces.** Put the main thing in the center: the board you’re playing, the choice you’re making, or the game you came to see. Keep the same sidebar silhouette around it: a continuous dark spine, stepped inset wells, and a compact split for actions and metrics. What goes in the sidebar, and which side it sits on, depends on the project.
 
-[Install the skill](#install) · [Latest release: v1.1.0](https://github.com/subsurfmod/JokerPokerUI/releases/tag/v1.1.0) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [Run the examples](#run-the-examples)
+[Install the skill](#install) · [Tagged release: v1.1.0](https://github.com/subsurfmod/JokerPokerUI/releases/tag/v1.1.0) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [Run the examples](#run-the-examples)
 
 ![Market Circuit: the board and roll action are centered, with balance and ledger in the signature left sidebar](docs/layouts/property.png)
+
+## Color Lab: 239 palettes, no fixed green theme
+
+Browse [239 ordered Color Hunt palettes](docs/palette/README.md) across 11 categories. Swatch size sets the priority: **41% field, 26% structure, 18% selection, 15% signal** in the sample, not rigid screen quotas. Both demos have palette pickers. The skill also requires a shared mirrored corner profile and a [rendered visual review](skills/joker-poker-ui/references/visual-verification.md), including native-size and enlarged corner crops.
 
 ## One sidebar, three different jobs
 
@@ -38,6 +42,7 @@ From the repository root:
 python3 -m http.server 8000
 ```
 
+- **[Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/):** filter the catalogue, inspect exact swatch weights, and carry the selected palette into Layout Lab.
 - **[Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/):** switch between chess, property, and studio layouts to see the same sidebar doing three jobs.
 - **[Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/):** the original card-motion study. Select cards and transmit to see local feedback resolve into a total. [View its screenshot](docs/preview.png).
 

@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en" data-scene="chess">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Joker Poker UI · Layout Lab</title><link rel="stylesheet" href="layout.css"></head>
+<html lang="en" class="layout-lab" data-scene="chess">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Joker Poker UI · Layout Lab</title><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="../design-system/surfaces.css">
+</head>
 <body>
 <a class="skip" href="#stage">Skip to the stage</a>
 <header class="top"><a class="lab" href="./">JOKER POKER UI <strong>LAYOUT LAB</strong></a><nav aria-label="Examples">
 <a href="?scene=chess" data-scene-link="chess">01 Chess</a>
 <a href="?scene=property" data-scene-link="property">02 Property</a>
 <a href="?scene=studio" data-scene-link="studio">03 Studio</a>
-</nav></header>
+</nav><label class="theme-choice">Palette <select id="theme-picker"><option value="">Loading palettes…</option></select></label></header>
 <div class="shell" id="shell">
 <main id="stage" tabindex="-1"><header class="stage-head"><p id="eyebrow"></p><h1 id="heading"></h1><p class="lead" id="lead"></p></header><div id="canvas"></div><div class="main-controls" id="main-controls"></div><p class="quiet" id="result" role="status"></p></main>
 <aside class="spine" aria-labelledby="rail-cap">
@@ -19,6 +20,6 @@
 </aside>
 </div>
 <dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="btn minor">Back</button></form></dialog>
-<footer>Independent UI studies · <a href="https://managore.itch.io/m6x11">m6x11plus by Daniel Linssen</a></footer>
+<footer><a href="../palette-lab/">Color Lab</a> · <a id="palette-source" href="https://colorhunt.co/">Color Hunt</a> · Independent UI studies · <a href="https://managore.itch.io/m6x11">m6x11plus by Daniel Linssen</a></footer>
 <script type="module" src="lab.mjs"></script>
 </body></html>

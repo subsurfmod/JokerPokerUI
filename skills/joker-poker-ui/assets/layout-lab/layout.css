@@ -26,3 +26,18 @@ footer{text-align:center;padding:8px;color:#c0cdc5;font:16px M6,monospace}dialog
 .table-core .btn{margin-top:4px}
 [data-scene=property] .table-core img{width:clamp(32px,13cqw,82px)}
 @media(max-width:420px){.table-core .btn{font-size:19px;padding-inline:8px}.board .parcel{font-size:clamp(11px,4.1cqw,17px)}}
+.top{padding-block:8px}
+.theme-choice,.signal-theme label{font-size:13px;font-weight:650;color:var(--ink)}
+.theme-choice select,.signal-theme select{max-width:min(34vw,178px);padding:5px 7px;min-height:38px;font:inherit;border:1px solid var(--soft);background:var(--well);color:var(--ink)}
+html[data-palette] .top{background:var(--bg);border-bottom-color:var(--ledge)}
+html[data-palette] .spine{border-inline-color:var(--line);box-shadow:inset 1px 0 var(--ledge),inset -1px 0 var(--ledge)}
+html[data-palette] .hero-well{background:var(--ledge)}
+html[data-palette] .dual span{background:var(--ledge);color:var(--cool)}
+html[data-palette] .dual span:last-child{background:var(--well2);color:var(--warm)}
+html[data-palette] .studio-art,html[data-palette] .studio-art figcaption{background:var(--well);border-color:var(--line)}
+html[data-palette] .top nav a[aria-current]{background:var(--well2)}
+html[data-palette] .parcel{background:var(--ledge);color:var(--ink)}
+html[data-palette] .property-board,html[data-palette] .table-core{background:var(--well)}
+html[data-palette] .chess-board{border-color:var(--line)}
+html[data-palette] .lab,html[data-palette] .lead,html[data-palette] .quiet,html[data-palette] footer{color:var(--soft)}
+@media(max-width:690px){.top .theme-choice{flex-basis:100%;text-align:center}.theme-choice select{max-width:60vw}}

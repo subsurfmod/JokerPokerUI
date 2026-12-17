@@ -1,0 +1,55 @@
+/* Reflect a single step profile; the four masks are never edited independently. */
+:root {
+  --jp-unit: 1px;
+  --jp-depth: 3px;
+  --jp-corner: polygon(
+    0 calc(4 * var(--jp-unit)), var(--jp-unit) calc(4 * var(--jp-unit)), var(--jp-unit) calc(2 * var(--jp-unit)), calc(2 * var(--jp-unit)) calc(2 * var(--jp-unit)), calc(2 * var(--jp-unit)) var(--jp-unit), calc(4 * var(--jp-unit)) var(--jp-unit), calc(4 * var(--jp-unit)) 0,
+    calc(100% - 4 * var(--jp-unit)) 0, calc(100% - 4 * var(--jp-unit)) var(--jp-unit), calc(100% - 2 * var(--jp-unit)) var(--jp-unit), calc(100% - 2 * var(--jp-unit)) calc(2 * var(--jp-unit)), calc(100% - var(--jp-unit)) calc(2 * var(--jp-unit)), calc(100% - var(--jp-unit)) calc(4 * var(--jp-unit)), 100% calc(4 * var(--jp-unit)),
+    100% calc(100% - 4 * var(--jp-unit)), calc(100% - var(--jp-unit)) calc(100% - 4 * var(--jp-unit)), calc(100% - var(--jp-unit)) calc(100% - 2 * var(--jp-unit)), calc(100% - 2 * var(--jp-unit)) calc(100% - 2 * var(--jp-unit)), calc(100% - 2 * var(--jp-unit)) calc(100% - var(--jp-unit)), calc(100% - 4 * var(--jp-unit)) calc(100% - var(--jp-unit)), calc(100% - 4 * var(--jp-unit)) 100%,
+    calc(4 * var(--jp-unit)) 100%, calc(4 * var(--jp-unit)) calc(100% - var(--jp-unit)), calc(2 * var(--jp-unit)) calc(100% - var(--jp-unit)), calc(2 * var(--jp-unit)) calc(100% - 2 * var(--jp-unit)), var(--jp-unit) calc(100% - 2 * var(--jp-unit)), var(--jp-unit) calc(100% - 4 * var(--jp-unit)), 0 calc(100% - 4 * var(--jp-unit))
+  );
+}
+.jp-mask { clip-path: var(--jp-corner); }
+:is(.face,.spine-cap,.hero-well>div,.thin-well strong,.dual span,.metric b,
+    .well,.operands div,.controls.frame,.hud.frame,.card .art,.studio-art) {
+  border-radius: 0;
+  clip-path: var(--jp-corner);
+}
+.card::before,.chunk::before,.chunk::after { clip-path: var(--jp-corner); border-radius: 0; }
+/* The unshaped button remains the stable input/focus target. Both visible layers use the same mask. */
+.layout-lab .btn {
+  --jp-button: var(--signal,#e2be85);
+  --jp-button-ink: var(--on-signal,#16242b);
+  --jp-button-depth: var(--line,#101e21);
+  isolation:isolate; position:relative; background:none; color:var(--jp-button-ink);
+  clip-path:none; translate:none; box-shadow:none;
+}
+.layout-lab .btn.minor,.layout-lab .lower .btn {
+  --jp-button:var(--ledge,#374c4c); --jp-button-ink:var(--ink,#eef1e1); background:none;
+}
+.layout-lab .btn:disabled {
+  --jp-button:var(--well2,#344545); --jp-button-ink:var(--soft,#aab9b5); background:none;
+}
+.layout-lab .btn::before,.layout-lab .btn::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--jp-corner);
+}
+.layout-lab .btn::before {background:var(--jp-button-depth);transform:translateY(var(--jp-depth))}
+.layout-lab .btn::after {background:var(--jp-button)}
+.layout-lab .btn:focus-visible {outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #101818}
+.layout-lab .btn:active:not(:disabled) {translate:none;box-shadow:none}
+.layout-lab .btn:active:not(:disabled)::after {transform:translateY(var(--jp-depth))}
+@media (hover:hover) {
+  .layout-lab .btn:hover:not(:disabled)::after {filter:brightness(1.09)}
+  .layout-lab .btn:hover:focus-visible:not(:disabled)::after {filter:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  .layout-lab .btn:active:not(:disabled)::after {transform:none;filter:brightness(.88)}
+}
+@media (hover:hover) {
+  .layout-lab[data-palette] .main-controls .btn:not(.minor):hover:not(:disabled),
+  .layout-lab[data-palette] .table-core .btn:hover:not(:disabled) {color:var(--signal-hover-ink)}
+  .layout-lab[data-palette] .main-controls .btn:not(.minor):hover:not(:disabled)::after,
+  .layout-lab[data-palette] .table-core .btn:hover:not(:disabled)::after {filter:none;background:var(--signal-hover)}
+  .layout-lab .btn.minor:hover:not(:disabled)::after,
+  .layout-lab .lower .btn:hover:not(:disabled)::after {filter:none;background:var(--well2)}
+}

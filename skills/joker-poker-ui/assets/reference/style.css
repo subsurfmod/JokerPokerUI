@@ -30,3 +30,18 @@
 @media(max-width:420px){.masthead h1{font-size:clamp(28px,10.1vw,42px)}.controls .chunk{padding-inline:6px}.secondary-actions .control-icon{width:.82em;height:.82em}}
 .operands small{display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
 @media(max-width:420px){.operands{gap:4px}.operands small{font-size:13px}.operands .control-icon{width:.85em;height:.85em}}
+.signal-theme{grid-column:1/-1;text-align:center;color:var(--ink,#fff);font-size:16px}
+.signal-theme select{font:inherit;padding:5px 7px;min-height:38px;max-width:55vw;background:var(--well,#223537);color:var(--ink,#fff);border:1px solid var(--soft,#aebfbb)}
+html[data-palette] .frame{border-color:var(--line);background:var(--slab)}
+html[data-palette] .well{background:var(--well2)}
+html[data-palette] .chunk:not(:disabled){color:var(--ink)}
+html[data-palette] .chunk::after{background:var(--ledge)}
+html[data-palette] #send:not(:disabled){color:var(--on-signal)}
+html[data-palette] #send:not(:disabled)::after{background:var(--signal)}
+html[data-palette] #send:not(:disabled):hover{color:var(--signal-hover-ink)}
+html[data-palette] #send:not(:disabled):hover::after{background:var(--signal-hover);box-shadow:none}
+html[data-palette] .operands .blue{background:var(--well);color:var(--cool)}
+html[data-palette] .operands .red{background:var(--well);color:var(--warm)}
+.signal-table[data-palette] .control-icon {filter:brightness(0) invert(1)}
+.signal-table[data-palette] #send:not(:disabled) .control-icon {filter:brightness(0) invert(var(--signal-icon-invert,0))}
+.signal-table[data-palette] #send:not(:disabled):hover .control-icon {filter:brightness(0) invert(var(--signal-hover-icon-invert,0))}

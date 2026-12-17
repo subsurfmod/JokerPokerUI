@@ -115,7 +115,7 @@ for (const [dialog, trigger] of [["#guide","#reference"],["#options","#settings"
   $(dialog).addEventListener("close", () => $(trigger).focus());
 }
 let last = started, prevBackground = -Infinity, previousTheme = -1, image;
-const palette = [[25,51,46],[39,78,64],[56,102,81],[71,122,94]];
+let palette = [[25,51,46],[39,78,64],[56,102,81],[71,122,94]];
 function backdrop(time) {
   if (!ctx) return;
   const compact = reduce(), freeze = compact ? 1 : 0;
@@ -159,3 +159,9 @@ function tick(ms) {
 }
 window.addEventListener("resize",()=>{previousTheme=-1;});
 render(); requestAnimationFrame(tick);
+
+import("../design-system/theme.mjs").then(({mix})=>import("../design-system/picker.mjs").then(({initPicker})=>
+  initPicker($("#theme-picker"),"e65747f5c46bfaeb9590dcca",({colors})=>{
+    palette=[.23,.31,.4,.5].map(n=>mix("#101015",colors[0],n).slice(1).match(/../g).map(n=>parseInt(n,16)));
+    previousTheme=-1;
+  }))).catch(()=>{$("#theme-picker").replaceChildren(new Option("Palette catalogue unavailable",""));});

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="signal-table">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +7,7 @@
 <title>Joker Poker UI · Signal Table</title>
 <link rel="icon" type="image/svg+xml" href="./art/signal-crest.svg">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="../design-system/surfaces.css">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -39,6 +40,7 @@
     <button type="button" class="chunk green" id="reference"><img class="control-icon" src="./art/reference.svg" alt=""> <span>REFERENCE</span></button>
   </nav>
 </footer>
+<div class="signal-theme"><label>Palette <select id="theme-picker"><option value="">Loading palettes…</option></select></label> · <a href="../palette-lab/">Color Lab</a> · <a id="palette-source" href="https://colorhunt.co/">Color Hunt</a></div>
 <small class="credit">Original study · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></small>
 </main>
 <dialog id="options" class="frame" aria-labelledby="options-title"><h2 id="options-title">Table options</h2>

@@ -143,3 +143,7 @@ function studio(focus){
   put("#result",`Project ${state.project+1} of ${projects.length} · original artwork and sample copy`);
 }
 if(id==="chess"){state.ply=4;chess();}else if(id==="property")property();else studio();
+
+const initialThemes={chess:"16115e3730aaff653fffc85c",property:"ff9808eccea8a98585494848",studio:"3300728c0dceec5f0af3b33e"};
+import("../design-system/picker.mjs").then(({initPicker})=>initPicker($("#theme-picker"),initialThemes[id]))
+  .catch(()=>{$("#theme-picker").replaceChildren(new Option("Palette catalogue unavailable",""));});
