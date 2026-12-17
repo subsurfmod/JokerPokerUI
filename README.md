@@ -1,6 +1,6 @@
 # Joker Poker UI: Game UI & Motion Agent Skill
 
-**Build interfaces that feel like objects on a table.** Joker Poker UI is a Lua-free [Agent Skill](https://agentskills.io/specification) for tactile game menus, HUDs, inventories, and cards. Adapt the same stepped shapes, hard shadows, and motion hierarchy to websites and graphic design.
+**Build interfaces that feel like objects on a table.** Joker Poker UI is a [Agent Skill](https://agentskills.io/specification) for tactile game menus, HUDs, inventories, and cards. Adapt the same stepped shapes, hard shadows, and motion hierarchy to websites and graphic design.
 
 [Read the skill](skills/joker-poker-ui/SKILL.md) · [Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [Run the demo](#run-the-reference)
 
