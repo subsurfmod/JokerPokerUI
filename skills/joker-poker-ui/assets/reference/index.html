@@ -9,17 +9,20 @@
 <link rel="stylesheet" href="../layout-lab/layout.css">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="../design-system/surfaces.css">
+<link rel="stylesheet" href="../design-system/scene.css">
 </head>
 <body>
 <a class="skip" href="#stage">Skip to the hand</a>
+
+<div data-scene-root class="shell signal-shell" data-side="left">
+  <main id="stage" tabindex="-1"><canvas id="field" aria-hidden="true"></canvas>
 <header class="top">
   <a class="lab" href="../layout-lab/">JOKER POKER UI <strong>SIGNAL TABLE</strong></a>
   <nav aria-label="Examples"><a data-scene-link="chess" href="../layout-lab/?scene=chess">Chess</a><a data-scene-link="property" href="../layout-lab/?scene=property">Property</a><a data-scene-link="studio" href="../layout-lab/?scene=studio">Studio</a></nav>
   <label class="theme-choice">Palette <select id="theme-picker"><option value="">Loading palettes…</option></select></label>
 </header>
-<div class="shell signal-shell" data-side="left">
-  <main id="stage" tabindex="-1">
-    <canvas id="field" aria-hidden="true"></canvas>
+<div class="stage-body">
+
     <header class="stage-head">
       <p>01 / CARD HUD</p>
       <h1>Signal Table</h1>
@@ -31,9 +34,12 @@
       <button type="button" class="btn minor" id="reset"><span class="btn-content"><img class="control-icon" src="./art/reset.svg" alt=""><span>Reset hand</span></span></button>
     </div>
     <p class="quiet receipt" id="receipt" role="status">No signals selected.</p>
-  </main>
-  <aside class="spine" aria-labelledby="signal-desk">
-    <h2 class="spine-cap" id="signal-desk">Signal desk</h2>
+  </div>
+<footer><a href="../palette-lab/">Color Lab</a> · <a id="palette-source" href="https://colorhunt.co/">Color Hunt</a> · Noto Sans (OFL) · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></footer>
+</main>
+  <aside data-side-rail class="spine" aria-labelledby="signal-desk">
+    <div class="rail-context"><h2 class="spine-cap" id="signal-desk">Signal desk</h2></div>
+<div class="rail-hud" data-persistent-hud>
     <section class="hero-well face" aria-labelledby="signal-target">
       <img src="./art/signal-crest.svg" width="96" height="64" alt="">
       <div><p id="signal-target">Target charge</p><strong>180</strong><p>When transmitted</p></div>
@@ -56,9 +62,10 @@
         <div class="metric face"><span>Mode</span><b>Study</b></div>
       </div>
     </div>
-  </aside>
+  </div>
+</aside>
 </div>
-<footer><a href="../palette-lab/">Color Lab</a> · <a id="palette-source" href="https://colorhunt.co/">Color Hunt</a> · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></footer>
+
 <dialog id="options" class="face" aria-labelledby="options-title"><h2 id="options-title">Table options</h2>
   <label><input type="checkbox" id="reduce"> Reduce motion</label>
   <p>Stop field drift, card sway and sequenced impacts. System reduced motion also applies.</p>

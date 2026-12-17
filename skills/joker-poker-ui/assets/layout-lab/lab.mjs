@@ -33,17 +33,28 @@ function symbol(path,viewBox="0 0 24 24"){
 function btn(label,action,{icon,minor=false,disabled=false}={}){
   const b=el("button");b.type="button";b.className=minor?"btn minor":"btn";b.disabled=disabled;
   const content=el("span");content.className="btn-content";if(icon)content.append(symbol(icons[icon]));content.append(document.createTextNode(label));b.append(content);
-  b.addEventListener("click",()=>action(b));return b;
+  b._invoke=action;b.addEventListener("click",()=>b._invoke(b));return b;
 }
 function rail({cap,heroLabel,heroValue,heroMeta,thinLabel,thinValue,readoutLabel,readout,metrics,actions}){
   put("#rail-cap",cap);$("#hero-art").src=artURL("marks.svg")+"#"+id;
   for(const [key,val] of Object.entries({heroLabel,heroValue,heroMeta,thinLabel,thinValue,readoutLabel}))
     put("#"+key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),val);
   swap("#readout-content",readout);
-  swap("#rail-actions",...actions);
-  swap("#rail-metrics",...metrics.map(([label,value,i])=>{
-    const m=el("div");m.className="metric face"+(i?" wide":"");m.append(el("span",label),el("b",value));return m;
-  }));
+  const actionHost=$("#rail-actions"), metricHost=$("#rail-metrics");
+  const liveActions=actions.map((next,i)=>{
+    const current=actionHost.children[i];
+    if(!current){actionHost.append(next);return next;}
+    current._invoke=next._invoke;
+    current.disabled=next.disabled;
+    return current;
+  });
+  metrics.forEach(([label,value,wide],i)=>{
+    const current=metricHost.children[i];
+    if(current){current.lastElementChild.textContent=value;return;}
+    const m=el("div");m.className="metric face"+(wide?" wide":"");
+    m.append(el("span",label),el("b",value));metricHost.append(m);
+  });
+  return liveActions;
 }
 function dual(a,b){const d=el("div");d.className="dual";d.append(el("span",a),el("span",b));return d;}
 const desc={
@@ -93,7 +104,7 @@ function chess(focus){
   for(const [i,m] of moves.slice(0,state.ply).slice(-3).entries()){
     const li=el("li",m[2]);if(i===Math.min(2,state.ply-1))li.setAttribute("aria-current","step");history.append(li);
   }
-  const reset=btn("Reset position",()=>{state.ply=0;chess("next");},{icon:"back",minor:true});
+  const reset=btn("Reset board",()=>{state.ply=0;chess("next");},{icon:"back",minor:true});
   rail({cap:"Match desk",heroLabel:state.ply%2?"Black to move":"White to move",heroValue:clock[state.ply][state.ply%2],heroMeta:"Replay clock · not live",
     thinLabel:"Latest move",thinValue:moves[state.ply-1]?.[2]??"Start",readoutLabel:"Move history",
     readout:history.childElementCount?history:el("p","No moves yet. Step through the opening from the board."),
@@ -119,7 +130,7 @@ function property(focus){
   const roll=btn("Roll & advance",()=>{state.roll=[3,5,2,6,4,1][(state.turn-1)%6];state.square=(state.square+state.roll)%lots.length;state.turn++;property("roll");},{icon:"roll"});
   const buy=btn("Acquire lot",()=>{if(!canBuy)return;state.held.add(state.square);state.credits-=price(state.square);property("roll");},{minor:true,disabled:!canBuy});
   core.append(roll);swap("#main-controls",buy);if(focus)roll.focus();
-  rail({cap:"Turn desk",heroLabel:"Active balance",heroValue:`$${state.credits}`,heroMeta:"Mara · current player",thinLabel:"Location",thinValue:lots[state.square],readoutLabel:"Land & title",readout:dual(`${state.held.size} owned`,canBuy?"Available":state.square===0?"Starting point":"Owned / unavailable"),
+  rail({cap:"Turn desk",heroLabel:"Active balance",heroValue:`$${state.credits}`,heroMeta:"Mara · current player",thinLabel:"Location",thinValue:lots[state.square],readoutLabel:"Land & title",readout:dual(`${state.held.size} owned`,canBuy?"Available":state.square===0?"At gate":state.held.has(state.square)?"Owned":"Unavailable"),
     metrics:[["Turn",state.turn],["Roll",state.roll||"—"],["Cash",`$${state.credits}`,true],["Lots",state.held.size],["Districts",4]],
     actions:[btn("Ledger",b=>open(b,"Your ledger",state.held.size?[...state.held].map(i=>lots[i]).join(", "):"No lots yet. Roll to land on a lot, then acquire it."),{icon:"atlas"}),btn("Table rules",b=>open(b,"Table rules","This example uses a deterministic roll sequence, demo credits, and fictional lots. It does not represent a finished board game."),{icon:"help",minor:true})]});
   put("#result",canBuy?`${lots[state.square]} is available for $${price(state.square)}.`:state.held.has(state.square)?`${lots[state.square]} is in your ledger.`:"Roll to move to a lot.");
@@ -136,10 +147,10 @@ function studio(focus){
   fig.append(img,caption);swap("#canvas",fig);
   swap("#main-controls",btn("Explore the project",b=>open(b,p.name,p.copy),{icon:"next"}));
   const switcher=btn("Next project",()=>{state.project=(state.project+1)%projects.length;studio(true);},{icon:"atlas"});
-  rail({cap:"Studio desk",heroLabel:"Current build",heroValue:p.status,heroMeta:p.build,thinLabel:"Version",thinValue:p.edition,readoutLabel:"Selected project",readout:dual(p.name,p.build),
+  const [projectControl]=rail({cap:"Studio desk",heroLabel:"Current build",heroValue:p.status,heroMeta:p.build,thinLabel:"Version",thinValue:p.edition,readoutLabel:"Selected project",readout:dual(p.name,p.build),
     metrics:[["Team","03"],["Projects","02"],["Build",p.edition,true],["Media","SVG"],["Status",p.status]],
     actions:[switcher,btn("About studio",b=>open(b,"About the studio","Two fictional projects demonstrate a reusable studio-site rail. All project artwork is original SVG."),{icon:"help",minor:true})]});
-  if(focus)switcher.focus();
+  if(focus)projectControl.focus();
   put("#result",`Project ${state.project+1} of ${projects.length} · original artwork and sample copy`);
 }
 if(id==="chess"){state.ply=4;chess();}else if(id==="property")property();else studio();

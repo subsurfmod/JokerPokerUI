@@ -1,6 +1,6 @@
 # Layout Lab
 
-Three different primary tasks, one signature rail. These are live browser
+Three different primary tasks, one scene-height rail. The rail is laterally inset and flush to the scene’s top and bottom; navigation and credits belong to the stage. These are live browser
 captures of the included demos, not mockups or screenshots of existing games.
 Open the [skill's layout guide](../../skills/joker-poker-ui/references/center-first.md)
 for the measurements and adapt the pattern to your own title and palette.

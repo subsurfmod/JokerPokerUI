@@ -38,12 +38,4 @@ was changed to remove an export artifact.
 
 ### Runtime conformance checks
 
-The current game and catalogue demos use the continuous side rail at desktop
-widths and put it after the primary task on phones. Chromium captures at
-1440×900/DPR 1 and 390×844/DPR 2 verify the sidebar, palette roles and button
-press behavior on the Signal Table and layout studies. Four actual rail
-components in each capture (cap, readout, metric, button) were sampled across
-their lower boundary: face color, then a distinct exterior shadow strip,
-then the substrate. A separate token check confirms changing only palette
-slot 4 leaves the field, structure, card selection and supporting values
-unchanged. These checks are not a claim of parity across every renderer.
+The six examples are covered by the [Chromium gallery runner](../../scripts/gallery.mjs). It checks lateral inset, flush rail edges and portrait reflow at desktop, short desktop, phone landscape and portrait sizes, then exercises a real interaction in each. For Minefield it also checks that the briefing never moves the HUD. The [five-viewport check](../../skills/joker-poker-ui/assets/minefield/verify-rail.html) covers the individual Minefield rows and enlarged portrait text. These checks do not imply parity across every engine or renderer.

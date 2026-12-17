@@ -1,103 +1,80 @@
-# Joker Poker UI | Agent Skill for Game UI & Motion
+# Joker Poker UI · Agent Skill for Game UI and Motion
 
-**Center-first interfaces with a full-height rail, persistent HUD, and tactile controls.** `joker-poker-ui` gives coding agents a working model for games, game studio sites, and graphics: put the task in the center, inset the rail from the side without a gap at the top or bottom, and keep the lower HUD fixed when the context changes.
+**Center-first interfaces with a full-height rail, a persistent HUD, and tactile controls.** Use `joker-poker-ui` for games, game studio sites, and graphic design. It ships working examples, 239 ordered Color Hunt palettes, original SVG art, and a visual verification workflow.
 
-[Install the skill](#install) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [See five examples](#example-gallery) · [Run the demos](#run-the-demos) · [Tagged releases](https://github.com/subsurfmod/JokerPokerUI/releases)
+[Install](#install) · [Open SKILL.md](skills/joker-poker-ui/SKILL.md) · [See six examples](#example-gallery) · [Run and verify](#run-and-verify)
 
-## Reference implementation: Minefield
+## The rail in two states
 
-[Open the Minefield reference source](skills/joker-poker-ui/assets/minefield/index.html). Run the demos locally and choose **Field briefing**. The context above the HUD changes while the same HUD stays mounted and anchored. The rail starts at the scene’s top, ends at the bottom, and keeps its sideways gutter. The [browser regression check](skills/joker-poker-ui/assets/minefield/verify-rail.html) compares geometry and state across five viewports. Start here for rail fidelity.
+[![Minefield in play: the centered board sits beside a vertically flush, horizontally inset rail](docs/minefield/play.png)](docs/minefield/play.png)
+
+**Inset from the side, flush at the top and bottom.** The rail is part of the scene, not a floating dashboard. In Minefield, **Field briefing** fills the upper slot without moving the clock, progress, or any lower HUD row. The board and the timer keep running. [Compare the briefing frame](docs/minefield/briefing.png) · [Phone landscape](docs/minefield/landscape.png) · [Read the rail contract](skills/joker-poker-ui/references/center-first.md).
 
 ## Example gallery
 
-These earlier studies show how the palette, art and interactions transfer to different products. They predate the exact full-height, persistent-HUD contract; use Minefield above, not the older gallery, as the rail template.
-
-### 01 · Market Circuit · Property board
-
-**The board and roll action lead.** A full-height left sidebar handles the turn, balance, and holdings without competing with play.
-
-[![Market Circuit, a geometric property board centered beside a stepped left sidebar](docs/layouts/property.png)](docs/layouts/property.png)
-
-[See the phone layout](docs/layouts/property-mobile.png)
-
 <table>
-<tr>
-<td width="50%" valign="top">
-<a href="docs/layouts/chess.png"><img src="docs/layouts/chess.png" width="100%" alt="Opening Room, a centered chessboard beside a right rail with clocks and move history"></a><br>
-<strong>02 · Opening Room · Chess</strong><br>
-The board stays center stage. The replay’s clocks and move history get a quieter rail.
-</td>
-<td width="50%" valign="top">
-<a href="docs/layouts/studio.png"><img src="docs/layouts/studio.png" width="100%" alt="Night Relay, a game studio home page with original landscape art and a right-hand build status rail"></a><br>
-<strong>03 · Night Relay · Studio site</strong><br>
-Original project art leads the page. Build status and project switching live in the sidebar.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="docs/preview.png"><img src="docs/preview.png" width="100%" alt="Signal Table, an illustrated hand of four cards with a score HUD and tactile controls"></a><br>
-<strong>04 · Signal Table · Card HUD</strong><br>
-A centered hand and commit action, with a continuous score rail, original SVG sprites, and cast shadows below the faces.
-</td>
-<td width="50%" valign="top">
-<a href="docs/palette/catalogue.png"><img src="docs/palette/catalogue.png" width="100%" alt="Color Lab, a filterable grid of weighted Color Hunt palettes above a live UI preview"></a><br>
-<strong>05 · Color Lab · Design workbench</strong><br>
-Browse 239 ordered palettes in the center. Use the right rail to inspect weights and filter by family or hex.
-</td>
-</tr>
+<tr><td width="50%" valign="top">
+<a href="docs/preview.png"><img width="100%" src="docs/preview.png" alt="Signal Table with a centered hand and a continuous left-side score rail"></a><br><strong>02 · Signal Table</strong><br>Layered feedback, a card hand, and a persistent score rail.
+</td><td width="50%" valign="top">
+<a href="docs/layouts/property.png"><img width="100%" src="docs/layouts/property.png" alt="Market Circuit perimeter board with a left-side turn and holdings rail"></a><br><strong>03 · Market Circuit</strong><br>Roll and acquire land without moving the ledger and turn counters.
+</td></tr>
+<tr><td width="50%" valign="top">
+<a href="docs/layouts/chess.png"><img width="100%" src="docs/layouts/chess.png" alt="Opening Room with a central chessboard and right-side move history"></a><br><strong>04 · Opening Room</strong><br>Replay chess; keep clocks, history, and controls in a stable right rail.
+</td><td width="50%" valign="top">
+<a href="docs/layouts/studio.png"><img width="100%" src="docs/layouts/studio.png" alt="Night Relay studio website with a large illustrated scene and a right-side project rail"></a><br><strong>05 · Night Relay</strong><br>Original studio artwork leads; the rail identifies the active project.
+</td></tr>
+<tr><td width="50%" valign="top">
+<a href="docs/palette/catalogue.png"><img width="100%" src="docs/palette/catalogue.png" alt="Color Lab with the palette catalogue centered beside a weight and filter rail"></a><br><strong>06 · Color Lab</strong><br>Browse all 239 palettes and put one to work in Layout Lab.
+</td><td width="50%" valign="top">
+<a href="docs/minefield/briefing.png"><img width="100%" src="docs/minefield/briefing.png" alt="Minefield with a briefing in the top bay and unchanged HUD rows below"></a><br><strong>01 · Minefield, briefing open</strong><br>The rail remains flush and the lower HUD does not move.
+</td></tr>
 </table>
 
-[Same studio, rose palette](docs/palette/studio-rose.png) · [Enlarged corner audit](docs/palette/corners-3x.png)
+[Property portrait](docs/layouts/property-mobile.png) · [Signal Table portrait](docs/preview-mobile.png) · [Studio in a rose palette](docs/palette/studio-rose.png) · [Nearest-neighbor corner audit](docs/palette/corners-3x.png)
 
 ## Install
 
-**Skill name:** `joker-poker-ui`  
-**Entry point:** [`skills/joker-poker-ui/SKILL.md`](skills/joker-poker-ui/SKILL.md)
+Use `main` for the full-height rail, current gallery, and regression checks:
 
-With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), install the tagged build for Codex:
+```sh
+git clone https://github.com/subsurfmod/JokerPokerUI.git
+mkdir -p .agents/skills
+cp -R JokerPokerUI/skills/joker-poker-ui .agents/skills/
+```
+
+Copy the **whole** skill directory. Use `~/.agents/skills/` for a user-level Codex install or `.claude/skills/` for a Claude Code project. Invoke `$joker-poker-ui` in Codex. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same folder.
+
+For the **older, pinned** v1.1.0 build, use [GitHub CLI](https://cli.github.com/manual/gh_skill_install):
 
 ```sh
 gh skill install subsurfmod/JokerPokerUI joker-poker-ui@v1.1.0 --agent codex --scope project
 ```
 
-**Install from `main` for the full-height rail, Minefield reference, all 239 palettes, and the new verification gates.** The tagged v1.1.0 command above installs the older version. Clone this repo and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same folder.
+> Use `$joker-poker-ui` for a management-game HUD. Put the simulation in the center. Set the run HUD in a right rail that has a side gutter but no top or bottom gap. Keep its lower rows mounted when the top context changes. Draw and wire original SVG icons; show me desktop, phone landscape, and portrait captures.
 
-In Codex, invoke `$joker-poker-ui`. For example:
+## Design and verification references
 
-> Use `$joker-poker-ui` to design a management-game HUD. Keep the simulation in the center, put the next-decision stats in a stepped right sidebar, draw and wire original SVG icons, and show me desktop, phone, and keyboard-focus captures.
-
-## What the skill ships
-
-| Capability | Reference |
+| Use it for | Start here |
 | --- | --- |
-| **Game UI and responsive layouts** | [Center-first stage and signature sidebar](skills/joker-poker-ui/references/center-first.md) |
-| **Palette and design tokens** | [239 sourced Color Hunt palettes](skills/joker-poker-ui/assets/design-system/color-hunt.json) and [how to apply swatch priorities](skills/joker-poker-ui/references/palette-system.md) |
-| **Custom SVG sprites and icons** | [Draw, wire, and inspect original artwork](skills/joker-poker-ui/references/svg-art.md) |
-| **Motion design and state feedback** | [Timing, focus, and reduced motion](skills/joker-poker-ui/references/motion.md) |
-| **Visual verification** | [Rendered review and four-corner checks](skills/joker-poker-ui/references/visual-verification.md) |
-| **Web and graphic design adaptations** | [Game, web, and static graphic recipes](skills/joker-poker-ui/references/adaptations.md) |
+| Layout and state continuity | [Rail anatomy](skills/joker-poker-ui/references/center-first.md) |
+| Shadow, thickness, face, and focus | [Renderer recipe](skills/joker-poker-ui/references/render-recipe.md), [surface weight](skills/joker-poker-ui/references/surface-weight.md), and [motion](skills/joker-poker-ui/references/motion.md) |
+| Palette, type, and original SVG art | [Weighted color roles](skills/joker-poker-ui/references/palette-system.md) and [SVG workflow](skills/joker-poker-ui/references/svg-art.md) |
+| Checks and other media | [Visual gate](skills/joker-poker-ui/references/visual-verification.md), [adaptations](skills/joker-poker-ui/references/adaptations.md), and [source audit](skills/joker-poker-ui/references/evidence.md) |
 
-## Run the demos
+## Run and verify
 
-Run `python3 -m http.server 8000` at the repository root, then open:
+From the repository root, start `python3 -m http.server 8000`. No build step, framework, or remote runtime assets are required.
 
-- [Minefield](http://localhost:8000/skills/joker-poker-ui/assets/minefield/) and its [five-viewport rail check](http://localhost:8000/skills/joker-poker-ui/assets/minefield/verify-rail.html). Toggle **Field briefing** to compare the same persistent HUD in two states.
-
-- [Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/) for chess, property, and studio examples.
-- [Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/) for card selection and score feedback.
-- [Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/) to search palettes and apply them to a layout.
-
-No build step, framework, runtime download, or Lua source.
-
-## Verify and contribute
+- **[Minefield](http://localhost:8000/skills/joker-poker-ui/assets/minefield/)** and its [five-viewport rail check](http://localhost:8000/skills/joker-poker-ui/assets/minefield/verify-rail.html).
+- **[Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/)** for chess, property, and studio. **[Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/)** for cards and motion. **[Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/)** for the catalogue.
 
 ```sh
 node --test tests/*.test.mjs
 python3 scripts/validate.py
 ```
 
-[Contributing](CONTRIBUTING.md) · [Source audit and fidelity limits](skills/joker-poker-ui/references/evidence.md)
+The [gallery runner](scripts/gallery.mjs) exercises all six examples in Chromium at desktop, short desktop, phone landscape, and portrait sizes. With Playwright and its Chromium installed in your environment, run `node scripts/gallery.mjs` to verify or add `--write` to regenerate the renderer captures (ImageMagick is used only for the nearest-neighbor diagnostic crop). Use truecolor PNG exports. See [Contributing](CONTRIBUTING.md).
 
 ## Credits
 
-Independent design study, not affiliated with Balatro, Chess.com, Richup.io, or Color Hunt. No original game source, screenshots, or game assets are distributed. Palette values retain their [Color Hunt provenance](docs/palette/README.md). The [MIT license](LICENSE) covers this repo’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) and Noto Sans have [separate font terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
+Independent design study, not affiliated with Balatro, Chess.com, Richup.io, or Color Hunt. No original game source, screenshots, or game assets are distributed. The [MIT license](LICENSE) covers original repository work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) and Noto Sans carry [separate font terms](skills/joker-poker-ui/assets/fonts/NOTICE.md). [Color Hunt provenance](docs/palette/README.md).

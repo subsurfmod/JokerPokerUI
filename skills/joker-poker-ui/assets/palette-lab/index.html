@@ -1,11 +1,13 @@
 <!doctype html><html lang="en" class="layout-lab palette-workbench"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Color Lab · Joker Poker UI</title>
-<link rel="stylesheet" href="../layout-lab/layout.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="../design-system/surfaces.css"></head>
+<link rel="stylesheet" href="../layout-lab/layout.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="../design-system/surfaces.css"><link rel="stylesheet" href="../design-system/scene.css">
+</head>
 <body>
 <a class="skip" href="#stage">Skip to the palette catalogue</a>
-<header class="top"><a class="lab" href="../layout-lab/">JOKER POKER UI <strong>COLOR LAB</strong></a><nav aria-label="Examples"><a href="../layout-lab/">Layout Lab</a><a href="../reference/">Signal Table</a></nav></header>
-<div class="shell palette-shell">
-  <main id="stage" tabindex="-1">
+
+<div data-scene-root class="shell palette-shell">
+  <main id="stage" tabindex="-1"><header class="top"><a class="lab" href="../layout-lab/">JOKER POKER UI <strong>COLOR LAB</strong></a><nav aria-label="Examples"><a href="../layout-lab/">Layout Lab</a><a href="../reference/">Signal Table</a></nav></header>
+<div class="stage-body">
     <header class="stage-head"><p>01 / PALETTE WORKBENCH</p><h1>Color with a job</h1><p class="lead">The broadest swatch sets the field. The smallest drives one clear action.</p></header>
     <section class="palette-catalogue" aria-labelledby="library-title">
       <div class="catalogue-head"><h2 id="library-title">Palette catalogue</h2><p id="matches" role="status"></p></div>
@@ -17,9 +19,12 @@
       </nav>
     </section>
     <div class="main-controls"><a id="try" class="cta face" href="../layout-lab/">Try this palette in Layout Lab</a></div>
-  </main>
-  <aside class="spine" aria-labelledby="palette-desk">
-    <h2 id="palette-desk" class="spine-cap">Palette desk</h2>
+  </div>
+<footer>Ordered hex values and permalinks from <a href="https://colorhunt.co/">Color Hunt</a> · Noto Sans (OFL) · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></footer>
+</main>
+  <aside data-side-rail class="spine" aria-labelledby="palette-desk">
+    <div class="rail-context"><h2 id="palette-desk" class="spine-cap">Palette desk</h2></div>
+<div class="rail-hud" data-persistent-hud>
     <section class="hero-well face" aria-label="Current source palette">
       <div class="large-band jp-mask" aria-hidden="true" id="hero-swatches"></div>
       <div><p>Current family</p><strong id="mode-label">—</strong><p>Four source roles</p></div>
@@ -36,7 +41,8 @@
         <label class="metric face wide">Hex or family <input id="filter" type="search" placeholder="e.g. purple or #A21"></label>
       </div>
     </div>
-  </aside>
+  </div>
+</aside>
 </div>
-<footer>Ordered hex values and permalinks from <a href="https://colorhunt.co/">Color Hunt</a> · m6x11plus by <a href="https://managore.itch.io/m6x11">Daniel Linssen</a></footer>
+
 <script type="module" src="palette.mjs"></script></body></html>

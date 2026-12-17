@@ -1,4 +1,4 @@
 interface:
   display_name: "Joker Poker UI"
-  short_description: "Design center-first interfaces with a signature rail"
-  default_prompt: "Use $joker-poker-ui to design a center-first interface with a signature sidebar, original SVG art and purposeful motion."
+  short_description: "Design center-first UI with a full-height rail and stable HUD"
+  default_prompt: "Use $joker-poker-ui to design a center-first interface with a full-height inset rail, persistent HUD, original SVG art, and tactile motion."
