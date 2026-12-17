@@ -1,15 +1,15 @@
 ---
 name: joker-poker-ui
-description: Design and implement tactile pixel-interface systems with stepped silhouettes, layered buttons, semantic score colors, custom SVG sprites, fanned cards, anchored feedback and damped motion. Use for game menus, HUDs, inventory and collection screens, or intentional adaptations for websites and graphics. Do not apply this style to unrelated tasks.
+description: Design center-first interfaces with a signature edge-anchored sidebar, inset status wells, custom SVG art and tactile motion. Use for game boards, HUDs, menus, inventories, game-dev sites or graphic design when this visual language fits. Cards are optional; the central task and sidebar hierarchy are not.
 license: MIT for skill and reference implementation; see assets/fonts/NOTICE.md for typeface terms.
 metadata:
   author: subsurfmod
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Joker Poker UI
 
-Build a game interface that behaves like objects on a table: controls have thickness, cards have rest poses, numbers react where they change, and the background never competes with the action. Preserve the intended game's identity. This is a visual and interaction toolkit, not a poker rules engine or a license to reuse another game's expression.
+Build around the thing the user is here for: a board, scene, decision, product, hero image or headline. Put it first in the center. Frame it with the signature rail, not a second spotlight. Controls have thickness, numbers react where they change, and the background never competes with the work. Preserve the intended game's identity. This is a visual and interaction toolkit, not a poker rules engine or a license to reuse another game's expression.
 
 ## Choose the mode
 
@@ -19,12 +19,12 @@ Build a game interface that behaves like objects on a table: controls have thick
 
 ## Build in this order
 
-1. Draw the full hierarchy in one static frame: ambient field → slab → inset wells → accent surfaces → text/glyphs. Choose one identity zone and one obvious next action. Keep the focal score or decision readable before adding movement.
+1. **Choose the center and build the signature rail.** Follow [Center first, signature rail](references/center-first.md). Reserve the central stage for the primary object and next action. Preserve the rail’s continuous dark slab, stepped inset wells, compact seams and bottom split. Left/right placement, content, palette and density may adapt. At narrow widths keep the stage first and reflow the rail. Compare the [chess, property board and studio examples](assets/layout-lab/index.html) before borrowing a card layout.
 2. **Create and wire the visual assets.** Read the [SVG art workflow](references/svg-art.md). Design a coherent icon family for key actions and statuses and at least one larger piece of artwork for the screen’s focal point. Generate project-native SVG files and mount them in the real screen, controls and card art. A text-only layout, emoji substitutes, a detached icon sheet or written prompts alone do not satisfy a design-and-build request. Do not make an icon for every label: choose the controls and categories that gain from recognition.
 3. Implement target state separately from the rendered pose. Add resting, focused/hovered, pressed, selected and disabled states. A reveal cannot grant input authority or delay updates to the model. Give each state a text, shape or position cue in addition to color.
 4. Add local motion first: a press sinks into its own shadow; a selected piece rises; a state change marks its source and pulses the number that changed. Only then add ambient motion. Leave layout, hit regions and focus stable while the art moves.
 5. Build and check in the target medium. Use the bundled [tokens](assets/tokens.json) and [motion primitives](assets/reference/motion.mjs) rather than eyeballing constants. Copy only the assets you need and preserve the [font notice](assets/fonts/NOTICE.md) when including the font. See the [source register](references/evidence.md) to distinguish observed behavior from adaptations.
-6. Verify one resting frame and one interrupted transition at full and compact sizes. Test pointer and keyboard, focus return on dismiss, held-button behavior, disabled state, repeat input, text expansion and reduced motion. For static art, export sharp at integer multiples and check its small preview. Report which values matched, what changed for the medium, and what could not be compared.
+6. Verify first read, shared edges, one next action, intact rail and no clipping at full and compact sizes. Capture one resting frame and one interrupted transition. Test pointer and keyboard, focus return on dismiss, held-button behavior, disabled state, repeat input, text expansion and reduced motion. For static art, export sharp at integer multiples and check its small preview. Report which values matched, what changed for the medium, and what could not be compared.
 
 ## Do not flatten the system
 

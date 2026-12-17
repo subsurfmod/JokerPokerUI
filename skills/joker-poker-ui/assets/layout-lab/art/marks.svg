@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+<style>g{display:none}g:target{display:inline}</style>
+<path fill="#203b3a" d="M12 5h48l7 7v48l-7 7H12l-7-7V12z"/><path fill="none" stroke="#9db9ae" stroke-width="2" d="M14 9h44l5 5v44l-5 5H14l-5-5V14z"/>
+<g id="chess" fill="#e6d6a5"><path d="M22 52h28v6H22zm2-4 8-8v-9l-4 4-7-2 4-12 11-9 8 5 7 18-7 13z"/><path fill="#203b3a" d="M31 23h5v4h-5z"/></g>
+<g id="property" fill="#f4bd70"><path d="M18 34h9v23h-9zm12-14h12v37H30zm15 9h10v28H45zM15 59h43v4H15z"/><path fill="#203b3a" d="M34 25h4v4h-4zm0 8h4v4h-4zm0 8h4v4h-4zm14-7h4v4h-4z"/></g>
+<g id="studio" fill="#a9ceb7"><path d="M35 11h3v10h9v6h8v20h-8v7h-9v9h-3v-9h-9v-7h-8V27h8v-6h9z"/><path fill="#203b3a" d="M36 26 47 36 36 47 25 36z"/></g>
+</svg>

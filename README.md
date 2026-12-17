@@ -8,6 +8,10 @@
 
 [Compact viewport preview](docs/preview-mobile.png)
 
+## Layout Lab: three non-card examples
+
+The work comes first in the center. The signature sidebar keeps its dark spine, inset wells and compact action/metric split; the content and side can change. Run the [Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/) using the local server below, or compare the rendered [chess](docs/layouts/chess.png), [property board](docs/layouts/property.png), and [game studio](docs/layouts/studio.png). See the [comparison gallery](docs/layouts/README.md) and [rail contract](skills/joker-poker-ui/references/center-first.md).
+
 ## Install
 
 With a recent GitHub CLI that supports [`gh skill install`](https://cli.github.com/manual/gh_skill_install):
