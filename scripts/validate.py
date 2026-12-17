@@ -34,4 +34,13 @@ for icon in icons:
     svg = ET.parse(icon).getroot()
     assert svg.tag.endswith("}svg") and len(svg.get("viewBox", "").split()) == 4
     assert not any(e.tag.split("}")[-1] in {"script", "foreignObject"} or any(k.lower().startswith("on") for k in e.attrib) for e in svg.iter())
-print("Skill structure, local links, tokens, typeface identity/credits, wired SVG assets and no-source guard passed.")
+# Evidence PNGs must retain the renderer's color resolution.
+# PNG's first chunk is IHDR: offsets 24/25 are bit depth and color type.
+preview_paths = sorted((root / "docs").rglob("*.png"))
+assert len(preview_paths) >= 5, "Missing documentation previews"
+for png in preview_paths:
+    with png.open("rb") as src:
+        header = src.read(26)
+    assert header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR", png
+    assert header[24] in (8, 16) and header[25] in (2, 6), f"Use truecolor RGB/RGBA PNG, not indexed PNG: {png}"
+print(f"Skill structure, assets, and {len(preview_paths)} truecolor previews passed.")

@@ -52,6 +52,19 @@ evidence, not as reusable shipped pixels.
 | Motion | Same fixture and interaction, normal and reduced; before, first changed, midpoint(s), last moving, settled; also interrupt/reverse | No geometry/stacking jump at boundary, no repeated entrance, brightness/opacity dip, lingering old content, shadow pop, or repaint order swap. State remains legible without movement. |
 | Artwork | Actual screen crops plus native export | Correct asset, uncut focal artwork, crisp scaling, no fake placeholders, no unexpected chrome or alpha fringe |
 
+## Keep evidence pixel-faithful
+
+- Save straight from the renderer as full-color RGB/RGBA PNG. Screenshots are
+  not texture exports: do not reduce them to an indexed palette, add diffusion
+  or ordered dithering, sharpen, or convert to lossy image formats. Use only
+  lossless compression. For a diagnostic zoom use an integer nearest-neighbor
+  copy and keep the native original for comparison.
+- Reopen the **published file** at 1× and inspect a zoom of at least one flat
+  well, one gradient and one high-contrast edge. If it differs from the raw
+  screenshot, isolate the export step before changing palette, corner or
+  rendering code. A deliberate dithered artwork layer is a different case:
+  confine it to the authored layer and do not dither the entire screenshot.
+
 ## Close the review loop
 
 - If the capture is blank, wrong, stale, tiny, missing a font, unfinished or
