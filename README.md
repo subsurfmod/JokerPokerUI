@@ -1,6 +1,6 @@
 # Joker Poker UI | Agent Skill for Game UI & Motion
 
-**Center-first UI design for games, websites, and graphics.** `joker-poker-ui` teaches coding agents to put the board, decision, or featured artwork first; build a signature sidebar around it; create original SVG icons; and verify the result in a real renderer.
+**Center-first interfaces with a full-height rail, persistent HUD, and tactile controls.** `joker-poker-ui` gives coding agents a working model for games, game studio sites, and graphics: put the task in the center, inset the rail from the side without a gap at the top or bottom, and keep the lower HUD fixed when the context changes.
 
 [Install the skill](#install) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [See five examples](#example-gallery) · [Run the demos](#run-the-demos) · [Tagged releases](https://github.com/subsurfmod/JokerPokerUI/releases)
 
@@ -60,7 +60,7 @@ With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), inst
 gh skill install subsurfmod/JokerPokerUI joker-poker-ui@v1.1.0 --agent codex --scope project
 ```
 
-**Want the 239 palettes and updated visual checks?** These are on `main`, after the v1.1.0 tag. Clone this repo and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same folder.
+**Install from `main` for the full-height rail, Minefield reference, all 239 palettes, and the new verification gates.** The tagged v1.1.0 command above installs the older version. Clone this repo and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same folder.
 
 In Codex, invoke `$joker-poker-ui`. For example:
 
@@ -81,6 +81,8 @@ In Codex, invoke `$joker-poker-ui`. For example:
 
 Run `python3 -m http.server 8000` at the repository root, then open:
 
+- [Minefield](http://localhost:8000/skills/joker-poker-ui/assets/minefield/) and its [five-viewport rail check](http://localhost:8000/skills/joker-poker-ui/assets/minefield/verify-rail.html). Toggle **Field briefing** to compare the same persistent HUD in two states.
+
 - [Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/) for chess, property, and studio examples.
 - [Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/) for card selection and score feedback.
 - [Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/) to search palettes and apply them to a layout.
@@ -98,4 +100,4 @@ python3 scripts/validate.py
 
 ## Credits
 
-Independent design study, not affiliated with Balatro, Chess.com, Richup.io, or Color Hunt. No original game source, screenshots, or game assets are distributed. Palette values retain their [Color Hunt provenance](docs/palette/README.md). The [MIT license](LICENSE) covers this repo’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) has [separate attribution terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
+Independent design study, not affiliated with Balatro, Chess.com, Richup.io, or Color Hunt. No original game source, screenshots, or game assets are distributed. Palette values retain their [Color Hunt provenance](docs/palette/README.md). The [MIT license](LICENSE) covers this repo’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) and Noto Sans have [separate font terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
