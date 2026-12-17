@@ -1,60 +1,85 @@
-# Joker Poker UI · Center First
+# Joker Poker UI | Agent Skill for Game UI & Motion
 
-**An Agent Skill for tactile, center-first interfaces.** Put the main thing in the center: the board you’re playing, the choice you’re making, or the game you came to see. Keep the same sidebar silhouette around it: a continuous dark spine, stepped inset wells, and a compact split for actions and metrics. What goes in the sidebar, and which side it sits on, depends on the project.
+**Center-first UI design for games, websites, and graphics.** `joker-poker-ui` teaches coding agents to put the board, decision, or featured artwork first; build a signature sidebar around it; create original SVG icons; and verify the result in a real renderer.
 
-[Install the skill](#install) · [Tagged release: v1.1.0](https://github.com/subsurfmod/JokerPokerUI/releases/tag/v1.1.0) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [Run the examples](#run-the-examples)
+[Install the skill](#install) · [Read SKILL.md](skills/joker-poker-ui/SKILL.md) · [See five examples](#example-gallery) · [Run the demos](#run-the-demos) · [Tagged releases](https://github.com/subsurfmod/JokerPokerUI/releases)
 
-![Market Circuit: the board and roll action are centered, with balance and ledger in the signature left sidebar](docs/layouts/property.png)
+## Example gallery
 
-## Color Lab: 239 palettes, no fixed green theme
+### 01 · Market Circuit · Property board
 
-Browse [239 ordered Color Hunt palettes](docs/palette/README.md) across 11 categories. Swatch size sets the priority: **41% field, 26% structure, 18% selection, 15% signal** in the sample, not rigid screen quotas. Both demos have palette pickers. The skill also requires a shared mirrored corner profile and a [rendered visual review](skills/joker-poker-ui/references/visual-verification.md), including native-size and enlarged corner crops.
+**The board and roll action lead.** A full-height left sidebar handles the turn, balance, and holdings without competing with play.
 
-## One sidebar, three different jobs
+[![Market Circuit, a geometric property board centered beside a stepped left sidebar](docs/layouts/property.png)](docs/layouts/property.png)
 
-| Example | First thing you see | What the sidebar does |
-| --- | --- | --- |
-| [Opening Room · Chess](docs/layouts/chess.png) | A chessboard and replay controls | Keeps clocks and move history on the right |
-| [Market Circuit · Property](docs/layouts/property.png) | The board and its roll action | Groups balance, location, and ledger on the left |
-| [Night Relay · Studio site](docs/layouts/studio.png) | Original game art and the featured project | Holds build status and project navigation |
+[See the phone layout](docs/layouts/property-mobile.png)
 
-[Compare the screenshots](docs/layouts/README.md) · [See the phone layout](docs/layouts/property-mobile.png) · [Read the sidebar design guide](skills/joker-poker-ui/references/center-first.md)
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/layouts/chess.png"><img src="docs/layouts/chess.png" width="100%" alt="Opening Room, a centered chessboard beside a right rail with clocks and move history"></a><br>
+<strong>02 · Opening Room · Chess</strong><br>
+The board stays center stage. The replay’s clocks and move history get a quieter rail.
+</td>
+<td width="50%" valign="top">
+<a href="docs/layouts/studio.png"><img src="docs/layouts/studio.png" width="100%" alt="Night Relay, a game studio home page with original landscape art and a right-hand build status rail"></a><br>
+<strong>03 · Night Relay · Studio site</strong><br>
+Original project art leads the page. Build status and project switching live in the sidebar.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/preview.png"><img src="docs/preview.png" width="100%" alt="Signal Table, an illustrated hand of four cards with a score HUD and tactile controls"></a><br>
+<strong>04 · Signal Table · Card HUD</strong><br>
+Original SVG sprites, a fanned hand, tactile buttons, and feedback that lands where the score changes.
+</td>
+<td width="50%" valign="top">
+<a href="docs/palette/catalogue.png"><img src="docs/palette/catalogue.png" width="100%" alt="Color Lab, a filterable grid of weighted Color Hunt palettes above a live UI preview"></a><br>
+<strong>05 · Color Lab · Design workbench</strong><br>
+Filter 239 palettes, see which hue leads, then apply the result to the same interface.
+</td>
+</tr>
+</table>
 
-Cards are optional. The skill also covers game HUDs, menus, websites, and static graphics. It tells an agent to **make original SVG artwork and use it in the interface**, not hand over an unused icon sheet. It pairs deliberate motion with stable controls, visible keyboard focus, and a layout that keeps the main task first on small screens.
+[Same studio, rose palette](docs/palette/studio-rose.png) · [Enlarged corner audit](docs/palette/corners-3x.png)
 
 ## Install
 
-With a recent GitHub CLI that supports [`gh skill install`](https://cli.github.com/manual/gh_skill_install):
+**Skill name:** `joker-poker-ui`  
+**Entry point:** [`skills/joker-poker-ui/SKILL.md`](skills/joker-poker-ui/SKILL.md)
+
+With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), install the tagged build for Codex:
 
 ```sh
-gh skill install subsurfmod/JokerPokerUI joker-poker-ui --agent codex --scope project
+gh skill install subsurfmod/JokerPokerUI joker-poker-ui@v1.1.0 --agent codex --scope project
 ```
 
-Or clone this repository and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. In Codex, invoke it with `$joker-poker-ui`. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same directory.
+**Want the 239 palettes and updated visual checks?** These are on `main`, after the v1.1.0 tag. Clone this repo and copy the **entire** `skills/joker-poker-ui` directory into `.agents/skills/` for a Codex project, `~/.agents/skills/` for a Codex user install, or `.claude/skills/` for a Claude Code project. Other [Agent Skills](https://agentskills.io/specification) hosts can import the same folder.
 
-Try: “Use `$joker-poker-ui` to design a studio homepage. Lead with the flagship game and its main action, use the signature rail for build status and other projects, and generate original SVG art. Show me desktop and phone layouts.”
+In Codex, invoke `$joker-poker-ui`. For example:
 
-## Run the examples
+> Use `$joker-poker-ui` to design a management-game HUD. Keep the simulation in the center, put the next-decision stats in a stepped right sidebar, draw and wire original SVG icons, and show me desktop, phone, and keyboard-focus captures.
 
-From the repository root:
+## What the skill ships
 
-```sh
-python3 -m http.server 8000
-```
+| Capability | Reference |
+| --- | --- |
+| **Game UI and responsive layouts** | [Center-first stage and signature sidebar](skills/joker-poker-ui/references/center-first.md) |
+| **Palette and design tokens** | [239 sourced Color Hunt palettes](skills/joker-poker-ui/assets/design-system/color-hunt.json) and [how to apply swatch priorities](skills/joker-poker-ui/references/palette-system.md) |
+| **Custom SVG sprites and icons** | [Draw, wire, and inspect original artwork](skills/joker-poker-ui/references/svg-art.md) |
+| **Motion design and state feedback** | [Timing, focus, and reduced motion](skills/joker-poker-ui/references/motion.md) |
+| **Visual verification** | [Rendered review and four-corner checks](skills/joker-poker-ui/references/visual-verification.md) |
+| **Web and graphic design adaptations** | [Game, web, and static graphic recipes](skills/joker-poker-ui/references/adaptations.md) |
 
-- **[Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/):** filter the catalogue, inspect exact swatch weights, and carry the selected palette into Layout Lab.
-- **[Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/):** switch between chess, property, and studio layouts to see the same sidebar doing three jobs.
-- **[Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/):** the original card-motion study. Select cards and transmit to see local feedback resolve into a total. [View its screenshot](docs/preview.png).
+## Run the demos
 
-No build step, framework, remote assets, or poker runtime.
+Run `python3 -m http.server 8000` at the repository root, then open:
 
-## Design references
+- [Layout Lab](http://localhost:8000/skills/joker-poker-ui/assets/layout-lab/) for chess, property, and studio examples.
+- [Signal Table](http://localhost:8000/skills/joker-poker-ui/assets/reference/) for card selection and score feedback.
+- [Color Lab](http://localhost:8000/skills/joker-poker-ui/assets/palette-lab/) to search palettes and apply them to a layout.
 
-[Design tokens](skills/joker-poker-ui/assets/tokens.json) · [Motion guide](skills/joker-poker-ui/references/motion.md) · [SVG art workflow](skills/joker-poker-ui/references/svg-art.md) · [Game, web and graphic adaptations](skills/joker-poker-ui/references/adaptations.md)
-
-## Provenance and credits
-
-This is an independent design study. It takes cues from Balatro by LocalThunk and Playstack, and compares board layouts with Chess.com and Richup.io. It is not affiliated with them and distributes no original game code, archive, screenshots, art, audio, or shaders. The [MIT license](LICENSE) covers this project’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) has [separate attribution terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
+No build step, framework, runtime download, or Lua source.
 
 ## Verify and contribute
 
@@ -64,3 +89,7 @@ python3 scripts/validate.py
 ```
 
 [Contributing](CONTRIBUTING.md) · [Source audit and fidelity limits](skills/joker-poker-ui/references/evidence.md)
+
+## Credits
+
+Independent design study, not affiliated with Balatro, Chess.com, Richup.io, or Color Hunt. No original game source, screenshots, or game assets are distributed. Palette values retain their [Color Hunt provenance](docs/palette/README.md). The [MIT license](LICENSE) covers this repo’s original work. The bundled [m6x11plus by Daniel Linssen](https://managore.itch.io/m6x11) has [separate attribution terms](skills/joker-poker-ui/assets/fonts/NOTICE.md).
